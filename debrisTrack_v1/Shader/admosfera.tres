@@ -1,0 +1,120 @@
+[gd_resource type="VisualShader" load_steps=11 format=3 uid="uid://dom8j45x3wfme"]
+
+[sub_resource type="VisualShaderNodeTexture2DParameter" id="VisualShaderNodeTexture2DParameter_s23y5"]
+parameter_name = "Gradiente"
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_atp8d"]
+source = 5
+
+[sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_apmnt"]
+default_input_values = [0, Quaternion(0, 0, 0, 0), 1, Quaternion(0, 0, 0, 0)]
+op_type = 2
+operator = 2
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_xocno"]
+parameter_name = "energy_emision"
+
+[sub_resource type="VisualShaderNodeFresnel" id="VisualShaderNodeFresnel_71g3f"]
+default_input_values = [2, false, 3, 0.5]
+
+[sub_resource type="VisualShaderNodeIntFunc" id="VisualShaderNodeIntFunc_xrrqc"]
+
+[sub_resource type="VisualShaderNodeIntFunc" id="VisualShaderNodeIntFunc_qr7vm"]
+default_input_values = [0, 1]
+
+[sub_resource type="VisualShaderNodeColorParameter" id="VisualShaderNodeColorParameter_vin82"]
+parameter_name = "Admosfera"
+
+[sub_resource type="VisualShaderNodeColorParameter" id="VisualShaderNodeColorParameter_8f47a"]
+parameter_name = "zona_mBrillo"
+
+[sub_resource type="VisualShaderNodeMix" id="VisualShaderNodeMix_1pjpe"]
+default_input_values = [0, Quaternion(0, 0, 0, 0), 1, Quaternion(1, 1, 1, 1), 2, 0.5]
+op_type = 6
+
+[resource]
+code = "shader_type spatial;
+render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_lambert, specular_schlick_ggx;
+
+uniform vec4 Admosfera : source_color;
+uniform sampler2D Gradiente;
+uniform vec4 zona_mBrillo : source_color;
+uniform float energy_emision;
+
+
+
+void fragment() {
+// ColorParameter:7
+	vec4 n_out7p0 = Admosfera;
+
+
+// Fresnel:2
+	float n_in2p3 = 0.50000;
+	float n_out2p0 = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), n_in2p3);
+
+
+	vec4 n_out11p0;
+// Texture2D:11
+	n_out11p0 = texture(Gradiente, vec2(n_out2p0));
+
+
+// IntFunc:5
+	int n_in5p0 = 0;
+	int n_out5p0 = sign(n_in5p0);
+
+
+// IntFunc:6
+	int n_in6p0 = 1;
+	int n_out6p0 = sign(n_in6p0);
+
+
+// ColorParameter:8
+	vec4 n_out8p0 = zona_mBrillo;
+
+
+// Mix:9
+	vec4 n_out9p0 = mix(n_out8p0, n_out7p0, n_out11p0.x);
+
+
+// FloatParameter:13
+	float n_out13p0 = energy_emision;
+
+
+// VectorOp:12
+	vec4 n_out12p0 = n_out9p0 * vec4(n_out13p0);
+
+
+// Output:0
+	ALBEDO = vec3(n_out7p0.xyz);
+	ALPHA = n_out11p0.x;
+	METALLIC = float(n_out5p0);
+	ROUGHNESS = float(n_out6p0);
+	SPECULAR = float(n_out5p0);
+	EMISSION = vec3(n_out12p0.xyz);
+
+
+}
+"
+graph_offset = Vector2(-344.25, 145.497)
+nodes/fragment/0/position = Vector2(760, 220)
+nodes/fragment/2/node = SubResource("VisualShaderNodeFresnel_71g3f")
+nodes/fragment/2/position = Vector2(-180, 340)
+nodes/fragment/5/node = SubResource("VisualShaderNodeIntFunc_xrrqc")
+nodes/fragment/5/position = Vector2(-100, 500)
+nodes/fragment/6/node = SubResource("VisualShaderNodeIntFunc_qr7vm")
+nodes/fragment/6/position = Vector2(-100, 560)
+nodes/fragment/7/node = SubResource("VisualShaderNodeColorParameter_vin82")
+nodes/fragment/7/position = Vector2(-160, 620)
+nodes/fragment/8/node = SubResource("VisualShaderNodeColorParameter_8f47a")
+nodes/fragment/8/position = Vector2(-160, 740)
+nodes/fragment/9/node = SubResource("VisualShaderNodeMix_1pjpe")
+nodes/fragment/9/position = Vector2(340, 280)
+nodes/fragment/10/node = SubResource("VisualShaderNodeTexture2DParameter_s23y5")
+nodes/fragment/10/position = Vector2(-420, 300)
+nodes/fragment/11/node = SubResource("VisualShaderNodeTexture_atp8d")
+nodes/fragment/11/position = Vector2(140, 320)
+nodes/fragment/12/node = SubResource("VisualShaderNodeVectorOp_apmnt")
+nodes/fragment/12/position = Vector2(560, 260)
+nodes/fragment/13/node = SubResource("VisualShaderNodeFloatParameter_xocno")
+nodes/fragment/13/position = Vector2(180, 1180)
+nodes/fragment/connections = PackedInt32Array(5, 0, 0, 2, 6, 0, 0, 3, 8, 0, 9, 0, 10, 0, 11, 2, 2, 0, 11, 0, 11, 0, 9, 2, 11, 0, 0, 1, 7, 0, 0, 0, 5, 0, 0, 4, 7, 0, 9, 1, 9, 0, 12, 0, 13, 0, 12, 1, 12, 0, 0, 5)

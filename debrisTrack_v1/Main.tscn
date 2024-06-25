@@ -1,0 +1,167 @@
+[gd_scene load_steps=9 format=3 uid="uid://bdrqde2a67hti"]
+
+[ext_resource type="Texture2D" uid="uid://qqr5f66myuh6" path="res://icon.svg" id="1_hh2v5"]
+[ext_resource type="Script" path="res://debrisTrack_v1/Scripts/Main.gd" id="1_subdt"]
+[ext_resource type="Texture2D" uid="uid://ciea1weh20qdk" path="res://IMG/Tierra.png" id="2_7b2i7"]
+[ext_resource type="Texture2D" uid="uid://khb3in4p6dv" path="res://IMG/via_lactea_1.jpg" id="2_802m2"]
+
+[sub_resource type="Animation" id="Animation_w507y"]
+resource_name = "Fade_In"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Trancition:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_1ni8m"]
+resource_name = "Fade_Out"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Trancition:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_vbyyr"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Trancition:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6mfld"]
+_data = {
+"Fade_In": SubResource("Animation_w507y"),
+"Fade_Out": SubResource("Animation_1ni8m"),
+"RESET": SubResource("Animation_vbyyr")
+}
+
+[node name="Select_Option" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_subdt")
+
+[node name="BackGround" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -160.0
+offset_bottom = 160.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_802m2")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_right = 40.0
+grow_vertical = 0
+
+[node name="Tierra" type="Sprite2D" parent="Control"]
+position = Vector2(61, -59)
+texture = ExtResource("2_7b2i7")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+alignment = 1
+metadata/_edit_group_ = true
+
+[node name="Fits_data" type="Button" parent="ScrollContainer/VBoxContainer"]
+layout_mode = 2
+tooltip_text = "Cree una base de datos CSV para registrar los debris que se van a incluir en la simulacion"
+theme_override_font_sizes/font_size = 40
+text = "Insertar datos de los debris"
+icon = ExtResource("1_hh2v5")
+
+[node name="Data_baseCheck" type="Button" parent="ScrollContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Vusualizador de CSV"
+icon = ExtResource("1_hh2v5")
+
+[node name="Simulation" type="Button" parent="ScrollContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Iniciar simulacion"
+icon = ExtResource("1_hh2v5")
+
+[node name="Problemas" type="Button" parent="ScrollContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Problemas del programa"
+icon = ExtResource("1_hh2v5")
+
+[node name="LinkButton" type="LinkButton" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -49.0
+offset_top = -33.0
+grow_horizontal = 0
+grow_vertical = 0
+toggle_mode = true
+text = "Info"
+uri = "https://docs.godotengine.org/en/4.2/tutorials/plugins/running_code_in_the_editor.html"
+
+[node name="Trancition" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_6mfld")
+}
+
+[connection signal="pressed" from="ScrollContainer/VBoxContainer/Fits_data" to="." method="_on_fits_data_pressed"]
+[connection signal="pressed" from="ScrollContainer/VBoxContainer/Data_baseCheck" to="." method="_on_data_base_check_pressed"]
+[connection signal="pressed" from="ScrollContainer/VBoxContainer/Simulation" to="." method="_on_simulation_pressed"]
+[connection signal="pressed" from="ScrollContainer/VBoxContainer/Problemas" to="." method="_on_problemas_pressed"]
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

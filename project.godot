@@ -1,0 +1,77 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="LGU_Proyecto_monografia"
+config/description="Este es un proyecto que se usa para rastrear debris(escombros) a partir de simples fotos astronomicas tomadas por NEOssat"
+config/tags=PackedStringArray("4.2", "debris", "fisica", "matematicas", "progresando")
+run/main_scene="res://debrisTrack_v1/Main.tscn"
+config/features=PackedStringArray("4.2", "GL Compatibility")
+run/max_fps=30
+run/low_processor_mode=true
+config/icon="res://icon.svg"
+
+[autoload]
+
+Global="*res://debrisTrack_v1/Scripts/Math.gd"
+
+[display]
+
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[input]
+
+p={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":80,"key_label":0,"unicode":112,"echo":false,"script":null)
+]
+}
+M={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":77,"physical_keycode":77,"key_label":77,"unicode":109,"echo":false,"script":null)
+]
+}
+Maus_left={
+"deadzone": 0.5,
+"events": [Object(InputEventMouseButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"button_mask":1,"position":Vector2(164, 12),"global_position":Vector2(167, 44),"factor":1.0,"button_index":1,"canceled":false,"pressed":true,"double_click":false,"script":null)
+]
+}
+Zoom-={
+"deadzone": 0.5,
+"events": [Object(InputEventMouseButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"button_mask":8,"position":Vector2(108, 22),"global_position":Vector2(111, 54),"factor":1.0,"button_index":4,"canceled":false,"pressed":true,"double_click":false,"script":null)
+]
+}
+Zoom+={
+"deadzone": 0.5,
+"events": [Object(InputEventMouseButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"button_mask":16,"position":Vector2(144, 18),"global_position":Vector2(147, 50),"factor":1.0,"button_index":5,"canceled":false,"pressed":true,"double_click":false,"script":null)
+]
+}
+
+[physics]
+
+3d/run_on_separate_thread=true
+common/physics_ticks_per_second=30
+common/physics_jitter_fix=0.6
+3d/physics_engine="JoltPhysics3D"
+3d/solver/solver_iterations=20
+3d/solver/contact_max_separation=0.08
+3d/solver/contact_max_allowed_penetration=0.02
+jolt_3d/solver/velocity_iterations=20
+jolt_3d/solver/position_iterations=6
+jolt_3d/solver/position_correction=30.0
+jolt_3d/solver/contact_speculative_distance=0.04
+jolt_3d/solver/contact_allowed_penetration=0.04
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

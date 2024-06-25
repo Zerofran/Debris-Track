@@ -1,0 +1,171 @@
+[gd_scene load_steps=16 format=3 uid="uid://dli2o3acq5o5p"]
+
+[ext_resource type="Script" path="res://Scripts/CamaraControl.gd" id="1_12dwo"]
+[ext_resource type="Texture2D" uid="uid://cruuwqxueul0m" path="res://debrisTrack_v1/IMG_Texture/2k_earth_daymap.png" id="1_y5bwc"]
+[ext_resource type="Shader" uid="uid://dom8j45x3wfme" path="res://debrisTrack_v1/Shader/admosfera.tres" id="2_m1ewe"]
+[ext_resource type="LabelSettings" uid="uid://cx78qrpwxdn5b" path="res://debrisTrack_v1/Extras/label_set_font2.tres" id="4_1la36"]
+[ext_resource type="Texture2D" uid="uid://qqr5f66myuh6" path="res://icon.svg" id="5_fd762"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_77rvi"]
+sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+ground_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+
+[sub_resource type="Sky" id="Sky_6ac0w"]
+sky_material = SubResource("ProceduralSkyMaterial_77rvi")
+
+[sub_resource type="Environment" id="Environment_wksld"]
+background_mode = 2
+sky = SubResource("Sky_6ac0w")
+glow_bloom = 0.08
+fog_density = 0.0173
+fog_aerial_perspective = 0.486
+fog_height_density = 10.297
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eqw5i"]
+albedo_texture = ExtResource("1_y5bwc")
+albedo_texture_force_srgb = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_rroi6"]
+material = SubResource("StandardMaterial3D_eqw5i")
+
+[sub_resource type="SphereMesh" id="SphereMesh_o4ulh"]
+radius = 0.6
+height = 1.2
+
+[sub_resource type="Gradient" id="Gradient_64aor"]
+offsets = PackedFloat32Array(0.644737, 0.802632, 0.921053, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.0962049, 0.0962047, 0.0962048, 1, 0.47619, 0.47619, 0.47619, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_xmj72"]
+gradient = SubResource("Gradient_64aor")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ar8yh"]
+render_priority = 0
+shader = ExtResource("2_m1ewe")
+shader_parameter/Admosfera = Color(0, 0.470588, 0.737255, 1)
+shader_parameter/zona_mBrillo = null
+shader_parameter/energy_emision = 10.0
+shader_parameter/Gradiente = SubResource("GradientTexture1D_xmj72")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e0775"]
+bg_color = Color(0.439216, 0.439216, 0.439216, 0.380392)
+border_blend = true
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_color = Color(0, 0, 0, 0.619608)
+shadow_size = 3
+shadow_offset = Vector2(-3.205, 2.075)
+
+[node name="Debris_Track" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_wksld")
+
+[node name="Tierra" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_rroi6")
+
+[node name="Admosfera" type="MeshInstance3D" parent="Tierra"]
+mesh = SubResource("SphereMesh_o4ulh")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("ShaderMaterial_ar8yh")
+
+[node name="Camera_Control" type="Node3D" parent="."]
+script = ExtResource("1_12dwo")
+
+[node name="Camera3D" type="Camera3D" parent="Camera_Control"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.374)
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control"]
+layout_mode = 2
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 217.0
+offset_bottom = -8.0
+grow_vertical = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="Panel" type="Panel" parent="Control/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_e0775")
+
+[node name="BoxContainer" type="BoxContainer" parent="Control/HBoxContainer/Panel"]
+clip_children = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="VSeparator2" type="VSeparator" parent="Control/HBoxContainer/Panel/BoxContainer"]
+clip_children = 1
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/HBoxContainer/Panel/BoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HSeparator" type="HSeparator" parent="Control/HBoxContainer/Panel/BoxContainer/VBoxContainer"]
+clip_children = 1
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.4
+
+[node name="Label" type="Label" parent="Control/HBoxContainer/Panel/BoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 2
+text = "Texto de prueba"
+label_settings = ExtResource("4_1la36")
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="Control/HBoxContainer/Panel/BoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 2
+text = "Texto de prueba"
+label_settings = ExtResource("4_1la36")
+horizontal_alignment = 1
+
+[node name="Label3" type="Label" parent="Control/HBoxContainer/Panel/BoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 2
+text = "Texto de prueba"
+label_settings = ExtResource("4_1la36")
+horizontal_alignment = 1
+
+[node name="Label4" type="Label" parent="Control/HBoxContainer/Panel/BoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 2
+text = "Texto de prueba"
+label_settings = ExtResource("4_1la36")
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="Control/HBoxContainer/Panel/BoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 2
+text = "Boton de prueba"
+icon = ExtResource("5_fd762")
+expand_icon = true
+
+[node name="HSeparator2" type="HSeparator" parent="Control/HBoxContainer/Panel/BoxContainer/VBoxContainer"]
+clip_children = 1
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.4
+
+[node name="VSeparator" type="VSeparator" parent="Control/HBoxContainer/Panel/BoxContainer"]
+clip_children = 1
+layout_mode = 2

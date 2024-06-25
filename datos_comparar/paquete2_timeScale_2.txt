@@ -1,0 +1,138 @@
+Godot Engine v4.2.1.stable.official.b09f793f5 - https://godotengine.org
+OpenGL API 3.3.0 - Build 26.20.100.7870 - Compatibility - Using Device: Intel - Intel(R) UHD Graphics 600
+ 
+0 : 0 : 20 h  tiempo de captura de datos, 2
+(-1.675269, -0.720119, -3.322143) esta es la posicion del debris 1
+(-0.803806, -0.237307, -3.230819) esta es la posicion del debris 2
+0 : 0 : 20 h  tiempo de captura de datos, 2
+(-1.6788, -0.722385, -3.311379) esta es la posicion del debris 1
+(-0.805707, -0.23784, -3.249676) esta es la posicion del debris 2
+0 : 0 : 20 h  tiempo de captura de datos, 2
+(-1.681884, -0.724401, -3.300658) esta es la posicion del debris 1
+(-0.807934, -0.238558, -3.268431) esta es la posicion del debris 2
+0 : 0 : 20 h  tiempo de captura de datos, 2
+(-1.684529, -0.726172, -3.289992) esta es la posicion del debris 1
+(-0.81048, -0.239458, -3.287073) esta es la posicion del debris 2
+0 : 0 : 20 h  tiempo de captura de datos, 2
+(-1.686743, -0.7277, -3.279396) esta es la posicion del debris 1
+(-0.81334, -0.240535, -3.305593) esta es la posicion del debris 2
+0 : 0 : 20 h  tiempo de captura de datos, 2
+(-1.688535, -0.728991, -3.268883) esta es la posicion del debris 1
+(-0.816507, -0.241787, -3.323978) esta es la posicion del debris 2
+0 : 0 : 20 h  tiempo de captura de datos, 2
+(-1.689915, -0.730049, -3.258465) esta es la posicion del debris 1
+(-0.819974, -0.243209, -3.342221) esta es la posicion del debris 2
+0 : 0 : 20 h  tiempo de captura de datos, 2
+(-1.69089, -0.73088, -3.248155) esta es la posicion del debris 1
+(-0.823733, -0.244799, -3.360312) esta es la posicion del debris 2
+0 : 0 : 20 h  tiempo de captura de datos, 2
+(-1.691471, -0.731487, -3.237963) esta es la posicion del debris 1
+(-0.827778, -0.246553, -3.378242) esta es la posicion del debris 2
+0 : 0 : 20 h  tiempo de captura de datos, 2
+(-1.691666, -0.731875, -3.227902) esta es la posicion del debris 1
+(-0.832101, -0.248466, -3.396003) esta es la posicion del debris 2
+0 : 0 : 20 h  tiempo de captura de datos, 2
+(-1.691484, -0.732051, -3.217981) esta es la posicion del debris 1
+(-0.836696, -0.250535, -3.413587) esta es la posicion del debris 2
+0 : 0 : 20 h  tiempo de captura de datos, 2
+(-1.690937, -0.732018, -3.208211) esta es la posicion del debris 1
+(-0.841553, -0.252756, -3.430986) esta es la posicion del debris 2
+0 : 0 : 20 h  tiempo de captura de datos, 2
+(-1.690032, -0.731782, -3.1986) esta es la posicion del debris 1
+(-0.846667, -0.255125, -3.448193) esta es la posicion del debris 2
+0 : 0 : 20 h  tiempo de captura de datos, 2
+(-1.68878, -0.731347, -3.189158) esta es la posicion del debris 1
+(-0.85203, -0.257638, -3.465202) esta es la posicion del debris 2
+0 : 0 : 20 h  tiempo de captura de datos, 2
+(-1.687191, -0.73072, -3.179893) esta es la posicion del debris 1
+(-0.857633, -0.260291, -3.482007) esta es la posicion del debris 2
+0 : 0 : 50 h  tiempo de captura de datos, 2
+(-1.154562, -0.40133, -4.35582) esta es la posicion del debris 1
+(-1.838871, -0.799463, -3.744911) esta es la posicion del debris 2
+0 : 0 : 50 h  tiempo de captura de datos, 2
+(-1.154562, -0.40133, -4.35582) esta es la posicion del debris 1
+(-1.838871, -0.799463, -3.744911) esta es la posicion del debris 2
+0 : 0 : 50 h  tiempo de captura de datos, 2
+(-1.154562, -0.40133, -4.35582) esta es la posicion del debris 1
+(-1.838871, -0.799463, -3.744911) esta es la posicion del debris 2
+0 : 0 : 50 h  tiempo de captura de datos, 2
+(-1.154562, -0.40133, -4.35582) esta es la posicion del debris 1
+(-1.838871, -0.799463, -3.744911) esta es la posicion del debris 2
+0 : 0 : 50 h  tiempo de captura de datos, 2
+(-1.154562, -0.40133, -4.35582) esta es la posicion del debris 1
+(-1.838871, -0.799463, -3.744911) esta es la posicion del debris 2
+0 : 0 : 50 h  tiempo de captura de datos, 2
+(-1.154562, -0.40133, -4.35582) esta es la posicion del debris 1
+(-1.838871, -0.799463, -3.744911) esta es la posicion del debris 2
+0 : 0 : 50 h  tiempo de captura de datos, 2
+(-1.154562, -0.40133, -4.35582) esta es la posicion del debris 1
+(-1.838871, -0.799463, -3.744911) esta es la posicion del debris 2
+0 : 0 : 50 h  tiempo de captura de datos, 2
+(-1.154562, -0.40133, -4.35582) esta es la posicion del debris 1
+(-1.838871, -0.799463, -3.744911) esta es la posicion del debris 2
+0 : 0 : 50 h  tiempo de captura de datos, 2
+(-1.154562, -0.40133, -4.35582) esta es la posicion del debris 1
+(-1.838871, -0.799463, -3.744911) esta es la posicion del debris 2
+0 : 0 : 50 h  tiempo de captura de datos, 2
+(-1.154562, -0.40133, -4.35582) esta es la posicion del debris 1
+(-1.838871, -0.799463, -3.744911) esta es la posicion del debris 2
+0 : 0 : 50 h  tiempo de captura de datos, 2
+(-1.154562, -0.40133, -4.35582) esta es la posicion del debris 1
+(-1.838871, -0.799463, -3.744911) esta es la posicion del debris 2
+0 : 0 : 50 h  tiempo de captura de datos, 2
+(-1.154562, -0.40133, -4.35582) esta es la posicion del debris 1
+(-1.838871, -0.799463, -3.744911) esta es la posicion del debris 2
+0 : 0 : 50 h  tiempo de captura de datos, 2
+(-1.154562, -0.40133, -4.35582) esta es la posicion del debris 1
+(-1.838871, -0.799463, -3.744911) esta es la posicion del debris 2
+0 : 0 : 50 h  tiempo de captura de datos, 2
+(-1.154562, -0.40133, -4.35582) esta es la posicion del debris 1
+(-1.838871, -0.799463, -3.744911) esta es la posicion del debris 2
+0 : 0 : 50 h  tiempo de captura de datos, 2
+(-1.154562, -0.40133, -4.35582) esta es la posicion del debris 1
+(-1.838871, -0.799463, -3.744911) esta es la posicion del debris 2
+0 : 1 : 30 h  tiempo de captura de datos, 2
+(-1.154562, -0.40133, -4.35582) esta es la posicion del debris 1
+(-1.838871, -0.799463, -3.744911) esta es la posicion del debris 2
+0 : 1 : 30 h  tiempo de captura de datos, 2
+(-1.154562, -0.40133, -4.35582) esta es la posicion del debris 1
+(-1.838871, -0.799463, -3.744911) esta es la posicion del debris 2
+0 : 1 : 30 h  tiempo de captura de datos, 2
+(-1.154562, -0.40133, -4.35582) esta es la posicion del debris 1
+(-1.838871, -0.799463, -3.744911) esta es la posicion del debris 2
+0 : 1 : 30 h  tiempo de captura de datos, 2
+(-1.154562, -0.40133, -4.35582) esta es la posicion del debris 1
+(-1.838871, -0.799463, -3.744911) esta es la posicion del debris 2
+0 : 1 : 30 h  tiempo de captura de datos, 2
+(-1.154562, -0.40133, -4.35582) esta es la posicion del debris 1
+(-1.838871, -0.799463, -3.744911) esta es la posicion del debris 2
+0 : 1 : 30 h  tiempo de captura de datos, 2
+(-1.154562, -0.40133, -4.35582) esta es la posicion del debris 1
+(-1.838871, -0.799463, -3.744911) esta es la posicion del debris 2
+0 : 1 : 30 h  tiempo de captura de datos, 2
+(-1.154562, -0.40133, -4.35582) esta es la posicion del debris 1
+(-1.838871, -0.799463, -3.744911) esta es la posicion del debris 2
+0 : 1 : 30 h  tiempo de captura de datos, 2
+(-1.154562, -0.40133, -4.35582) esta es la posicion del debris 1
+(-1.838871, -0.799463, -3.744911) esta es la posicion del debris 2
+0 : 1 : 30 h  tiempo de captura de datos, 2
+(-1.154562, -0.40133, -4.35582) esta es la posicion del debris 1
+(-1.838871, -0.799463, -3.744911) esta es la posicion del debris 2
+0 : 1 : 30 h  tiempo de captura de datos, 2
+(-1.154562, -0.40133, -4.35582) esta es la posicion del debris 1
+(-1.838871, -0.799463, -3.744911) esta es la posicion del debris 2
+0 : 1 : 30 h  tiempo de captura de datos, 2
+(-1.154562, -0.40133, -4.35582) esta es la posicion del debris 1
+(-1.838871, -0.799463, -3.744911) esta es la posicion del debris 2
+0 : 1 : 30 h  tiempo de captura de datos, 2
+(-1.154562, -0.40133, -4.35582) esta es la posicion del debris 1
+(-1.838871, -0.799463, -3.744911) esta es la posicion del debris 2
+0 : 1 : 30 h  tiempo de captura de datos, 2
+(-1.154562, -0.40133, -4.35582) esta es la posicion del debris 1
+(-1.838871, -0.799463, -3.744911) esta es la posicion del debris 2
+0 : 1 : 30 h  tiempo de captura de datos, 2
+(-1.154562, -0.40133, -4.35582) esta es la posicion del debris 1
+(-1.838871, -0.799463, -3.744911) esta es la posicion del debris 2
+0 : 1 : 30 h  tiempo de captura de datos, 2
+(-1.154562, -0.40133, -4.35582) esta es la posicion del debris 1
+(-1.838871, -0.799463, -3.744911) esta es la posicion del debris 2
