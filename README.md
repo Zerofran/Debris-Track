@@ -14,10 +14,12 @@ La basura espacial representa una amenaza significativa para las operaciones esp
 - **Visualización de trayectorias:** Representación gráfica de las órbitas de los desechos.
 - **Predicción de colisiones:** Algoritmos avanzados para predecir posibles impactos.
 - **Base de datos de debris:** Información detallada sobre los objetos rastreados.
+- **Fisicas:** las simulaciones cuentan con el motor de fisicas jolt y funciones de la ley de gravitacion universal y leyes de kepler para optener los resultados mas sercanos posibles a las trayectorias reales de los debris.
 
 ## Tecnología Utilizada
 
 El software está desarrollado utilizando **Godot 4.2**, un motor de juegos de código abierto, lo que permite una visualización interactiva y en tiempo real de los debris espaciales.
+Motor de Fisicas **Jolt** para calculos mas presisios de las coliciones y movimiento espacial, ademas de calculos agiles de fisicas interpoladas.
 
 ## Autores
 
