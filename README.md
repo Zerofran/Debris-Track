@@ -34,7 +34,7 @@ Motor de Fisicas **Jolt** para calculos mas presisios de las coliciones y movimi
 
 1. **Clonar el repositorio:**
     ```bash
-    git clone https://github.com/tu-usuario/tu-repositorio.git
+    git clone https://github.com/Zerofran/Debris-Track.git
     ```
 2. **Abrir el proyecto en Godot 4.2:**
     - Abrir Godot 4.2.
