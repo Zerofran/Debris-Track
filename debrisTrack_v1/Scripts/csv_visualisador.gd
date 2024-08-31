@@ -1,6 +1,6 @@
 extends Control
 
-@onready var selector = $Contenedor/Contenedor/ajustes/Select_data
+@onready var selector:OptionButton = $Contenedor/Contenedor/ajustes/Select_data
 @onready var organizar = $Contenedor/Contenedor/ajustes/Organizar
 @onready var ok = $Contenedor/Contenedor/ajustes/Ok
 @onready var ver_datos = $Contenedor/Contenedor/visualizar/ver_datos
@@ -19,6 +19,7 @@ var archivos: Array = DirAccess.get_files_at(Url)
 const  encavezado : Array = ["Id", "Nombre", "masa", "posicion", "altura", "asce recta i", "asce recta f",
 "Declin i", "Declin f", "Vel angular", "Vel Tangencial", "Fecha", "Fecha Juliana", "Tiempo UTC"]
 
+@export var SelectData_Icon = preload("res://debrisTrack_v1/HUD/HUD Icon/import.png")
 
 func _ready():
 	opsiones()
@@ -35,6 +36,7 @@ func  opsiones():
 	for i in archivos.size():
 		var item = archivos[i]
 		selector.add_item(item, i+1)
+		selector.set_item_icon(i+1, SelectData_Icon)
 	selector.select(0)
 
 func _on_ok_pressed():
@@ -100,4 +102,3 @@ func organizarDatos(lista:Array)->Array:
 	lista.insert(0, titulo)
 	return lista
 	
-

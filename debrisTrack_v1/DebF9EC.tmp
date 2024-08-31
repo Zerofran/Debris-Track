@@ -1,0 +1,386 @@
+[gd_scene load_steps=31 format=3 uid="uid://dli2o3acq5o5p"]
+
+[ext_resource type="Shader" uid="uid://dqrpjlvfh7kvx" path="res://debrisTrack_v1/Shader/NightAndDayTest2.tres" id="1_6k41k"]
+[ext_resource type="Script" path="res://Scripts/CamaraControl.gd" id="1_12dwo"]
+[ext_resource type="Script" path="res://debrisTrack_v1/Scripts/GloboTerraqueo.gd" id="1_hsqrm"]
+[ext_resource type="Texture2D" uid="uid://bhf2360tpi0c5" path="res://debrisTrack_v1/IMG_Texture/8k_stars_milky_way.jpg" id="1_ro5hb"]
+[ext_resource type="Texture2D" uid="uid://cruuwqxueul0m" path="res://debrisTrack_v1/IMG_Texture/2k_earth_daymap.png" id="1_y5bwc"]
+[ext_resource type="Shader" uid="uid://dom8j45x3wfme" path="res://debrisTrack_v1/Shader/admosfera.tres" id="2_m1ewe"]
+[ext_resource type="Texture2D" uid="uid://b42wqq15ddfbx" path="res://debrisTrack_v1/IMG_Texture/2k_earth_nightmap.png" id="4_nurqg"]
+[ext_resource type="Texture2D" uid="uid://bftyqsgkjaex0" path="res://debrisTrack_v1/IMG_Texture/2k_earth_specular_map.jpg" id="5_kv3vn"]
+[ext_resource type="Texture2D" uid="uid://dsgsntgw3o7py" path="res://debrisTrack_v1/IMG_Texture/2k_earth_normal.jpg" id="6_ug575"]
+[ext_resource type="Texture2D" uid="uid://cip454d6fxm1j" path="res://debrisTrack_v1/Shader/GradientFresnel.tres" id="9_tj6vh"]
+[ext_resource type="Script" path="res://debrisTrack_v1/Scripts/HUD.gd" id="11_px043"]
+[ext_resource type="StyleBox" uid="uid://c4y7ntcv0qygj" path="res://debrisTrack_v1/HUD/PanelStyle/PanelStyleBox.tres" id="11_qmxxn"]
+[ext_resource type="Texture2D" uid="uid://dyrtcg4euvpiq" path="res://debrisTrack_v1/HUD/HUD Icon/fastForward.png" id="13_41w1v"]
+[ext_resource type="Texture2D" uid="uid://ckb4vybynrc7x" path="res://debrisTrack_v1/HUD/HUD Icon/barsHorizontal.png" id="13_eaey7"]
+[ext_resource type="Texture2D" uid="uid://bq33hyraicw6p" path="res://debrisTrack_v1/HUD/HUD Icon/forward.png" id="13_xgt6s"]
+[ext_resource type="Texture2D" uid="uid://ccqwuuhf35bes" path="res://debrisTrack_v1/HUD/HUD Icon/signal3.png" id="16_0gtvd"]
+[ext_resource type="Texture2D" uid="uid://u2t4d6cfbj4t" path="res://debrisTrack_v1/HUD/HUD Icon/cross.png" id="17_6y8e2"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_mcp7r"]
+panorama = ExtResource("1_ro5hb")
+
+[sub_resource type="Sky" id="Sky_8cd2x"]
+sky_material = SubResource("PanoramaSkyMaterial_mcp7r")
+
+[sub_resource type="Environment" id="Environment_apkdq"]
+background_mode = 2
+background_energy_multiplier = 2.0
+sky = SubResource("Sky_8cd2x")
+tonemap_mode = 2
+glow_enabled = true
+glow_normalized = true
+glow_bloom = 0.19
+adjustment_brightness = 1.2
+adjustment_contrast = 1.1
+adjustment_saturation = 1.5
+
+[sub_resource type="Animation" id="Animation_rn4h2"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sol:rotation:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sol:rotation:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(3.14159, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sol:rotation:z")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_ls1v2"]
+resource_name = "Sun"
+length = 24.0
+loop_mode = 1
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sol:rotation:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, -6.28319, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 24)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sol:rotation:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, -6.28319, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 24)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sol:rotation:z")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 24)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_a7as1"]
+_data = {
+"RESET": SubResource("Animation_rn4h2"),
+"Sun": SubResource("Animation_ls1v2")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1dqo3"]
+render_priority = 0
+shader = ExtResource("1_6k41k")
+shader_parameter/Offset = -0.216
+shader_parameter/Fade = 0.447
+shader_parameter/Objeto = Vector3(0, 0, -1)
+shader_parameter/Intencidad_Emision = 4
+shader_parameter/Dia = ExtResource("1_y5bwc")
+shader_parameter/Noche = ExtResource("4_nurqg")
+shader_parameter/Especular = ExtResource("5_kv3vn")
+shader_parameter/Normal = ExtResource("6_ug575")
+
+[sub_resource type="SphereMesh" id="SphereMesh_rroi6"]
+material = SubResource("ShaderMaterial_1dqo3")
+radius = 1.0
+height = 1.95
+
+[sub_resource type="SphereMesh" id="SphereMesh_o4ulh"]
+radius = 1.0
+height = 2.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_x4gti"]
+render_priority = 0
+shader = ExtResource("2_m1ewe")
+shader_parameter/Offset = -0.308
+shader_parameter/Fade = 0.663
+shader_parameter/Objeto = Vector3(0, 0, -1)
+shader_parameter/Admosfera_Central = Color(0, 0, 0, 1)
+shader_parameter/Admosfera_Borde = Color(0, 0.463151, 1, 1)
+shader_parameter/energy_emision = 10.0
+shader_parameter/Gradiente = ExtResource("9_tj6vh")
+
+[sub_resource type="InputEventKey" id="InputEventKey_a8nik"]
+device = -1
+keycode = 32
+unicode = 32
+
+[sub_resource type="Shortcut" id="Shortcut_em7ay"]
+events = [SubResource("InputEventKey_a8nik")]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tncre"]
+size = Vector2(538, 362)
+
+[node name="Debris_Track" type="Node3D"]
+
+[node name="Entorno" type="Node" parent="."]
+
+[node name="Sol" type="DirectionalLight3D" parent="Entorno"]
+transform = Transform3D(-1, 0, 2.53518e-06, 0, 1, 0, -2.53518e-06, 0, -1, 0, 0, 0)
+light_color = Color(1, 0.796078, 0.772549, 1)
+light_energy = 0.5
+shadow_enabled = true
+
+[node name="Sun_Position" type="Node3D" parent="Entorno/Sol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Entorno"]
+environment = SubResource("Environment_apkdq")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Entorno"]
+libraries = {
+"": SubResource("AnimationLibrary_a7as1")
+}
+autoplay = "Sun"
+
+[node name="Globo terraqueo" type="Node" parent="."]
+script = ExtResource("1_hsqrm")
+
+[node name="Tierra" type="MeshInstance3D" parent="Globo terraqueo"]
+mesh = SubResource("SphereMesh_rroi6")
+skeleton = NodePath("../..")
+
+[node name="Admosfera" type="MeshInstance3D" parent="Globo terraqueo/Tierra"]
+transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, 0, 0, 0)
+mesh = SubResource("SphereMesh_o4ulh")
+skeleton = NodePath("../../..")
+surface_material_override/0 = SubResource("ShaderMaterial_x4gti")
+
+[node name="Camera_Control" type="Node3D" parent="."]
+script = ExtResource("1_12dwo")
+
+[node name="Camera3D" type="Camera3D" parent="Camera_Control"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.53297)
+
+[node name="HUD" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("11_px043")
+
+[node name="Top" type="Control" parent="HUD"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/Top"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HSeparator" type="HSeparator" parent="HUD/Top/VBoxContainer"]
+clip_children = 1
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.1
+mouse_filter = 1
+
+[node name="TopContainer" type="HBoxContainer" parent="HUD/Top/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="VSeparator2" type="VSeparator" parent="HUD/Top/VBoxContainer/TopContainer"]
+clip_children = 1
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.04
+
+[node name="BarraSuperior" type="Panel" parent="HUD/Top/VBoxContainer/TopContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.45
+theme_override_styles/panel = ExtResource("11_qmxxn")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HUD/Top/VBoxContainer/TopContainer/BarraSuperior"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 2
+
+[node name="Menu" type="TextureButton" parent="HUD/Top/VBoxContainer/TopContainer/BarraSuperior/HBoxContainer"]
+layout_mode = 2
+toggle_mode = true
+shortcut = SubResource("Shortcut_em7ay")
+texture_normal = ExtResource("13_eaey7")
+stretch_mode = 6
+
+[node name="ActualDate" type="Label" parent="HUD/Top/VBoxContainer/TopContainer/BarraSuperior/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="FastTime" type="TextureButton" parent="HUD/Top/VBoxContainer/TopContainer/BarraSuperior/HBoxContainer"]
+layout_mode = 2
+toggle_mode = true
+shortcut = SubResource("Shortcut_em7ay")
+texture_normal = ExtResource("13_xgt6s")
+texture_pressed = ExtResource("13_41w1v")
+stretch_mode = 6
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="HUD/Top/VBoxContainer/TopContainer/BarraSuperior/HBoxContainer"]
+layout_mode = 2
+texture_under = ExtResource("16_0gtvd")
+texture_progress = ExtResource("16_0gtvd")
+tint_under = Color(0, 0, 0, 1)
+
+[node name="CheckButton" type="CheckButton" parent="HUD/Top/VBoxContainer/TopContainer/BarraSuperior/HBoxContainer"]
+layout_mode = 2
+
+[node name="VSeparator3" type="VSeparator" parent="HUD/Top/VBoxContainer/TopContainer"]
+clip_children = 1
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.04
+
+[node name="HSeparator2" type="HSeparator" parent="HUD/Top/VBoxContainer"]
+clip_children = 1
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 10.0
+mouse_filter = 2
+
+[node name="SystemDebris" type="Control" parent="HUD"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="SplitContainer" type="SplitContainer" parent="HUD/SystemDebris"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VSplitPrincipal" type="HSplitContainer" parent="HUD/SystemDebris/SplitContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+split_offset = 570
+
+[node name="VSplitLeftContainer" type="VSplitContainer" parent="HUD/SystemDebris/SplitContainer/VSplitPrincipal"]
+layout_mode = 2
+split_offset = 315
+
+[node name="UpPanel" type="Panel" parent="HUD/SystemDebris/SplitContainer/VSplitPrincipal/VSplitLeftContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/SystemDebris/SplitContainer/VSplitPrincipal/VSplitLeftContainer/UpPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureButton" type="TextureButton" parent="HUD/SystemDebris/SplitContainer/VSplitPrincipal/VSplitLeftContainer/UpPanel/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+texture_normal = ExtResource("17_6y8e2")
+ignore_texture_size = true
+stretch_mode = 4
+
+[node name="Panel" type="Panel" parent="HUD/SystemDebris/SplitContainer/VSplitPrincipal/VSplitLeftContainer/UpPanel/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 3.56
+
+[node name="DawnPanel" type="Panel" parent="HUD/SystemDebris/SplitContainer/VSplitPrincipal/VSplitLeftContainer"]
+layout_mode = 2
+
+[node name="RigthPanel" type="Panel" parent="HUD/SystemDebris/SplitContainer/VSplitPrincipal"]
+layout_mode = 2
+
+[node name="CollisionCentered" type="Control" parent="HUD"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Area2D" type="Area2D" parent="HUD/CollisionCentered"]
+position = Vector2(20, 16)
+priority = 1
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HUD/CollisionCentered/Area2D"]
+scale = Vector2(1.1, 1.2)
+shape = SubResource("RectangleShape2D_tncre")
+
+[connection signal="mouse_entered" from="HUD/CollisionCentered/Area2D" to="Camera_Control" method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="HUD/CollisionCentered/Area2D" to="Camera_Control" method="_on_area_2d_mouse_exited"]

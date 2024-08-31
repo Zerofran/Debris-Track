@@ -195,4 +195,3 @@ func resetSimulationSpeed() -> void:
 	Engine.time_scale = originalTimeScale
 	get_physics_process_delta_time()
 	#print("la escala de tiempo se a reseteado")
-

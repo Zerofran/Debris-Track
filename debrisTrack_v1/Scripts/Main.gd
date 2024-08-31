@@ -16,7 +16,6 @@ func _ready():
 func _process(_delta):
 	pass
 
-
 func _on_fits_data_pressed():
 	escene = Fits_data
 	transition.visible = true
@@ -45,4 +44,3 @@ func _on_animation_player_animation_finished(anim_name):
 		"Fade_Out":
 			get_tree().change_scene_to_packed(escene)
 		
-

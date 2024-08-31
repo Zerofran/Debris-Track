@@ -1,7 +1,7 @@
 
 extends Control
-#-----------------------------------Referenciar Nodos-----------------------------------------------
 
+#-----------------------------------Referenciar Nodos-----------------------------------------------
 #region Referencia hacia los nodos
 @onready var NewBaseDatos : Node  = $VBoxContainer/UI_Hbox/Imput_container/Basedatos_Container/baseDatos_input
 @onready var selector : Node = $VBoxContainer/UI_Hbox/Imput_container/Select_data
@@ -47,6 +47,7 @@ var Url : String = "user://"
 const  encavezado : Array = ["Id", "Nombre", "masa", "posicion", "altura", "asce recta i", "asce recta f",
 "Declin i", "Declin f", "Vel angular", "Vel Tangencial", "Fecha", "Fecha Juliana", "Tiempo UTC"]
 var archivos: Array = DirAccess.get_files_at(Url)
+@export var SelectData_Icon = preload("res://debrisTrack_v1/HUD/HUD Icon/import.png")
 
 #-----------------------------------Variables de Debris---------------------------------------------
 var contador : int = 0
@@ -66,11 +67,17 @@ func _ready():
 	#x = 2459946.55544043
 	#print(Math.juliano_a_gregoriano(x), " de juliano a gregoriano")
 #endregion
-	
+	transition.visible = true
 	anim.play("Fade_In")
 	opsiones()
 
 func _process(_delta):
+	var OK : Button = $VBoxContainer/UI_Hbox/Imput_container/Basedatos_Container/Ok
+	if NewBaseDatos.text != "":
+		OK.disabled = false
+	else:
+		OK.disabled = true
+		
 	if Input.is_action_just_pressed("p"):
 		pass
 
@@ -78,18 +85,21 @@ func  opsiones():
 	for i in archivos.size():
 		var item = archivos[i]
 		selector.add_item(item, i+1)
+		selector.set_item_icon(i+1, SelectData_Icon)
 	selector.select(0)
 
 func config_datosDebris():
 	pass
 
 func _on_ok_pressed():
+
 	if NewBaseDatos.text != "":
 		var nombre = NewBaseDatos.text + ".csv"
 		CSV.setting(Url, encavezado, nombre)
 		CSV._escribir()
 		NewBaseDatos.text = ""
-	get_tree().reload_current_scene()
+		get_tree().reload_current_scene()
+	
 
 func _on_extraer_info_pressed():
 	

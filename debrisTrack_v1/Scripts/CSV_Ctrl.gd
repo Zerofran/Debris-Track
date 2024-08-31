@@ -70,4 +70,3 @@ func _borrar(valor) -> void:
 	var borrar: Array = _leer()
 	datos.erase(borrar[valor])
 	_Re_escribir(datos)
-
