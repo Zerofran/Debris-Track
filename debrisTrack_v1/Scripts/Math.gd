@@ -4,7 +4,7 @@ extends Node
 const  G = 6.67e-11
 const tierraMasa = 5.99e24
 var  originalTimeScale: float = 1.0
-var spaceScale: float = 1.0
+const spaceScale: float = 1.0/1000.0
 
 #-------------funciones propias del motor pertenecientes a la clase node---------------
 func _ready():
@@ -36,19 +36,20 @@ func GravityNewton(mass_1: float, mass_2: float, pos_1: Vector3, pos_2: Vector3,
 		var F = r * parte1 * G * F_aumento
 		return F
 	
+#region Transformaciones de esfericas a 
 #funciones de trasnformacion
 func A_Recta_A_grados(horas: int , minutos: int, segundos:float):
 	#----------Para la Ascencion recta---------------
 	#Esta funcion transforma las coordenadas horarias en grados 
-	var gradosTotales = (horas * 15) + (minutos * 0.25) + (segundos/240)
+	var gradosTotales = 15 * (horas + (minutos/60.0) + (segundos/3600.0))
 	return gradosTotales
 	#----------Para la Ascencion recta---------------
 	
-func Declinacion_A_grados(grados: int, _minutos:int, _segundos: float):
+func Declinacion_A_grados(grados: int, minutos:int, segundos: float):
 	#----------Para la Declinacion---------------
 	#esta funcion trasforma los grados declinados en grados ordinarios de la declinacion
 	var signo = 1 if grados >= 0 else -1
-	var gradosTotales = signo * (abs(grados) + (_minutos * 0.25) + (_segundos/240))
+	var gradosTotales = signo * (abs(grados) + (minutos / 60.0) + (segundos/3600.0))
 	return gradosTotales
 	
 func CoordenadasHorarias_A_Cartecianas(AR:float, D:float, r:float):
@@ -79,6 +80,8 @@ func DebrisAngularVelocity_magnitud(Dec_i: float, Dec_f: float, AR_i: float, AR_
 func TangencialVelocity(AgularV: float, r_vector: Vector3):
 	var V: Vector3 = AgularV * r_vector
 	return V
+	
+#endregion
 
 #region estas funciones son solo de pruebas para poder tranformar fechas
 func is_leap_year(year: int):
@@ -92,7 +95,7 @@ func gregorian_to_julianPrueba(day: int, month: int, year: int):
 	return julian_day
 
 func julian_to_gregorianPrueba(julian_day: float):
-#endregion
+
 	var a = julian_day + 32044
 	var b = (4 * a + 3) / 146097.0
 	var c = a - (146097 * b / 4)
@@ -110,6 +113,9 @@ func julian_to_gregorianPrueba(julian_day: float):
 			day -= 2
 
 	return [day, month, year]
+
+#endregion
+
 
 #region esta parte controla la conversion entre fechas
 func gregoriano_a_juliano(dia: int, mes: int, año: int, hora: int, minutos: int, segundos: float) -> float:
@@ -183,6 +189,7 @@ func juliano_a_gregoriano(dia_juliano: float) -> Dictionary:
 #---------------------------------------------------------------------------------------------------
 #---------------------------------------------------------------------------------------------------
 #endregion
+
 
 """------definir una funciones que pueden cambiar la velocidad de simulacion-------"""
 func setSimulationSpeed(_speed: float) -> void:

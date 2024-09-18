@@ -1,4 +1,4 @@
-[gd_scene load_steps=32 format=3 uid="uid://dli2o3acq5o5p"]
+[gd_scene load_steps=29 format=3 uid="uid://dli2o3acq5o5p"]
 
 [ext_resource type="Shader" uid="uid://dqrpjlvfh7kvx" path="res://debrisTrack_v1/Shader/NightAndDayTest2.tres" id="1_6k41k"]
 [ext_resource type="Script" path="res://Scripts/CamaraControl.gd" id="1_12dwo"]
@@ -35,86 +35,6 @@ glow_bloom = 0.19
 adjustment_brightness = 1.2
 adjustment_contrast = 1.1
 adjustment_saturation = 1.5
-
-[sub_resource type="Animation" id="Animation_rn4h2"]
-length = 0.001
-tracks/0/type = "bezier"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sol:rotation:x")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"handle_modes": PackedInt32Array(0),
-"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
-"times": PackedFloat32Array(0)
-}
-tracks/1/type = "bezier"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Sol:rotation:y")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"handle_modes": PackedInt32Array(0),
-"points": PackedFloat32Array(3.14159, -0.25, 0, 0.25, 0),
-"times": PackedFloat32Array(0)
-}
-tracks/2/type = "bezier"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Sol:rotation:z")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"handle_modes": PackedInt32Array(0),
-"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
-"times": PackedFloat32Array(0)
-}
-
-[sub_resource type="Animation" id="Animation_ls1v2"]
-resource_name = "Sun"
-length = 24.0
-loop_mode = 1
-tracks/0/type = "bezier"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sol:rotation:x")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"handle_modes": PackedInt32Array(0, 0),
-"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, -6.28319, -0.25, 0, 0.25, 0),
-"times": PackedFloat32Array(0, 24)
-}
-tracks/1/type = "bezier"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Sol:rotation:y")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"handle_modes": PackedInt32Array(0, 0),
-"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, -6.28319, -0.25, 0, 0.25, 0),
-"times": PackedFloat32Array(0, 24)
-}
-tracks/2/type = "bezier"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Sol:rotation:z")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"handle_modes": PackedInt32Array(0, 0),
-"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.25, 0),
-"times": PackedFloat32Array(0, 24)
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_a7as1"]
-_data = {
-"RESET": SubResource("Animation_rn4h2"),
-"Sun": SubResource("Animation_ls1v2")
-}
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1dqo3"]
 render_priority = 0
@@ -157,7 +77,6 @@ unicode = 32
 events = [SubResource("InputEventKey_a8nik")]
 
 [sub_resource type="LabelSettings" id="LabelSettings_b7wdk"]
-font_size = 9
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tncre"]
 size = Vector2(538, 362)
@@ -178,30 +97,29 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
 [node name="WorldEnvironment" type="WorldEnvironment" parent="Entorno"]
 environment = SubResource("Environment_apkdq")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Entorno"]
-libraries = {
-"": SubResource("AnimationLibrary_a7as1")
-}
-autoplay = "Sun"
-
 [node name="Globo terraqueo" type="Node" parent="."]
 script = ExtResource("1_hsqrm")
 
-[node name="Tierra" type="MeshInstance3D" parent="Globo terraqueo"]
-mesh = SubResource("SphereMesh_rroi6")
-skeleton = NodePath("../..")
+[node name="Space" type="Node3D" parent="Globo terraqueo"]
+transform = Transform3D(1, 0, 0, 0, 0.91706, 0.398749, 0, -0.398749, 0.91706, 0, 0, 0)
 
-[node name="Admosfera" type="MeshInstance3D" parent="Globo terraqueo/Tierra"]
+[node name="Tierra" type="MeshInstance3D" parent="Globo terraqueo/Space"]
+mesh = SubResource("SphereMesh_rroi6")
+skeleton = NodePath("../../..")
+
+[node name="Admosfera" type="MeshInstance3D" parent="Globo terraqueo/Space/Tierra"]
 transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, 0, 0, 0)
 mesh = SubResource("SphereMesh_o4ulh")
-skeleton = NodePath("../../..")
+skeleton = NodePath("../../../..")
 surface_material_override/0 = SubResource("ShaderMaterial_x4gti")
 
 [node name="Camera_Control" type="Node3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0, 0)
 script = ExtResource("1_12dwo")
 
 [node name="Camera3D" type="Camera3D" parent="Camera_Control"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.53297)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.53297)
+current = true
 
 [node name="HUD" type="Control" parent="."]
 layout_mode = 3

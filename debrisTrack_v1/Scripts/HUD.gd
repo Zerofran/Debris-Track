@@ -22,7 +22,7 @@ func _process(delta: float) -> void:
 
 func Get_PositionISS():
 	# Create an HTTP request node and connect its completion signal.
-	var URL = "https://celestrak.org/NORAD/elements/gp.php?NAME=ISS&FORMAT=JSON"
+	var URL = "https://celestrak.org/NORAD/elements/gp.php?CATNR=25544&FORMAT=JSON"
 	var http_request = $HTTPRequest
 	http_request.request_completed.connect(self._http_request_completed)
 
