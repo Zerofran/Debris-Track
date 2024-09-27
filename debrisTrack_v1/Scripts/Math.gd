@@ -18,25 +18,25 @@ func _ready():
 #-------------------------------Ecuaciones Fisicas y matematicas-----------------------------------
 
 #la fuerza que 2 ejerce en 1 o el cuerpo que llame la funcion
-func GravityNewton(mass_1: float, mass_2: float, pos_1: Vector3, pos_2: Vector3, F_aumento: int = 1, debris: bool = true):
+func GravityNewton(mass_1: float, mass_2: float, pos_i: Vector3, pos_f: Vector3, Escala: int = 10, debris: bool = true):
 	if debris:
-		var r = pos_2 - pos_1
+		var r = pos_f - pos_i
 		var V_absoluto = r.length()
 		var V_absoluto_cubo = pow(V_absoluto, 3)
 		var masas = mass_1 * tierraMasa 
 		var parte1 = ( masas/V_absoluto_cubo)
-		var F = r * parte1 * G * F_aumento
-		return F
+		var F = r * parte1 * G
+		return F * Escala
 	else:
-		var r = pos_2 - pos_1
+		var r = pos_f - pos_i
 		var V_absoluto = r.length()
 		var V_absoluto_cubo = pow(V_absoluto, 3)
 		var masas = mass_1 * mass_2 
 		var parte1 = ( masas/V_absoluto_cubo)
-		var F = r * parte1 * G * F_aumento
-		return F
+		var F = r * parte1 * G
+		return F * Escala
 	
-#region Transformaciones de esfericas a 
+#region Transformacione
 #funciones de trasnformacion
 func A_Recta_A_grados(horas: int , minutos: int, segundos:float):
 	#----------Para la Ascencion recta---------------
@@ -59,6 +59,19 @@ func CoordenadasHorarias_A_Cartecianas(AR:float, D:float, r:float):
 	var Y = r * sin(D_rad) #el eje Y se usa como altura
 	var Z = r * cos(D_rad) * sin(AR_rad)
 	return Vector3(X, Y, Z)
+	
+# Convertir de coordenadas geográficas (lat, lon, alt) a coordenadas cartesianas 3D
+func Lat_lon_convert_to_cartesian(lat: float, lon: float, alt: float) -> Vector3:
+	var earth_radius = 6371000.0  # Radio de la Tierra en metros
+	# Convertir latitud y longitud de grados a radianes
+	lat = deg_to_rad(lat)
+	lon = deg_to_rad(lon)
+	# Calcular las coordenadas cartesianas
+	var x = (earth_radius + alt) * cos(lat) * cos(lon)
+	var z = (earth_radius + alt) * cos(lat) * sin(lon)  # En 3D, z toma el rol de longitud
+	var y = (earth_radius + alt) * sin(lat)  # Altitud se asocia al eje Y en Godot
+
+	return Vector3(x, y, z)
 	
 #para los debris de los .fits
 func  DebrisMass(radio: float, V_angular:float):

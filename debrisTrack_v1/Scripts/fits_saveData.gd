@@ -4,7 +4,8 @@ extends Control
 #-----------------------------------Referenciar Nodos-----------------------------------------------
 #region Referencia hacia los nodos
 @onready var NewBaseDatos : Node  = $VBoxContainer/UI_Hbox/Imput_container/Basedatos_Container/baseDatos_input
-@onready var selector : Node = $VBoxContainer/UI_Hbox/Imput_container/Select_data
+@onready var selector : OptionButton = $VBoxContainer/UI_Hbox/Imput_container/Select_data
+@onready var selectorTipo : OptionButton = $VBoxContainer/UI_Hbox/Imput_container/Select_Type
 @onready var Dia : Node = $VBoxContainer/UI_Hbox/Imput_container/Fecha_avistamiento/Dia
 @onready var mes : Node = $VBoxContainer/UI_Hbox/Imput_container/Fecha_avistamiento/Mes
 @onready var año : Node = $"VBoxContainer/UI_Hbox/Imput_container/Fecha_avistamiento/Año"
@@ -34,17 +35,11 @@ extends Control
 @onready var anim : Node = $AnimationPlayer
 @onready var transition = $Trancition
 
-#-------------------------------Importar script-----------------------------------------------------
-	# esto da acceso a las funciones para modificar los .csv
-var CSV = preload("res://debrisTrack_v1/Scripts/CSV_Ctrl.gd").new()
-	# esto da acceso a las funciones fisicas para calcular los Datos de los .Fits
-var Math = preload("res://debrisTrack_v1/Scripts/Math.gd").new()
-
 
 #-----------------------------------Declarar variables----------------------------------------------
 #var Url : String = "res://debrisTrack_v1/Csv/"
 var Url : String = "user://"
-const  encavezado : Array = ["Id", "Nombre", "masa", "posicion", "altura", "asce recta i", "asce recta f",
+const  encavezado : Array = ["Id", "Nombre", "Tipo", "masa", "posicion", "altura", "asce recta i", "asce recta f",
 "Declin i", "Declin f", "Vel angular", "Vel Tangencial", "Fecha", "Fecha Juliana", "Tiempo UTC"]
 var archivos: Array = DirAccess.get_files_at(Url)
 @export var SelectData_Icon = preload("res://debrisTrack_v1/HUD/HUD Icon/import.png")
@@ -119,7 +114,7 @@ func _on_extraer_info_pressed():
 	var Timecamera = (int(Camera_exposure_Min.text) * 60) + float(Camera_exposure_S.text)
 #optener que base de datos es la seleccionada
 	var baseDatos = selector.get_item_text(selector.get_selected_id())
-	CSV.setting(Url, encavezado, baseDatos)
+	CSV.setting(Url, CSV.encavezado, baseDatos)
 	var num = CSV._leer()
 	contador = num.size()
 	nombreDebris = "Debris_" + str(contador)
@@ -141,7 +136,8 @@ func _on_extraer_info_pressed():
 	var AR_f_array : Array = [int(AR_horas_f.text), int(AR_minutos_f.text), float(AR_segundos_f.text)]
 	var D_i_array : Array = [int(D_Grados_i.text), int(D_Minutos_i.text), float(D_Segundos_i.text)]
 	var D_f_array : Array = [int(D_Grados_f.text), int(D_Minutos_f.text), float(D_Segundos_f.text)]
-	var datosescritura : Array = [str(contador), nombreDebris, masa, r_VectorDebris, r, AR_i_array, AR_f_array,
+	var tipo : String = selectorTipo.get_item_text(selector.get_selected_id())
+	var datosescritura : Array = [str(contador), nombreDebris,tipo ,masa, r_VectorDebris, r, AR_i_array, AR_f_array,
 	D_i_array, D_f_array, V_angular, V_Tangencial, GregorianDate, JulianDate, TiempoUTC]
 	CSV._escribir(datosescritura)
 #endregion

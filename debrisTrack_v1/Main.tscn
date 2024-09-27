@@ -383,6 +383,7 @@ uri = "https://docs.godotengine.org/en/4.2/tutorials/plugins/running_code_in_the
 structured_text_bidi_override = 1
 
 [node name="Trancition" type="ColorRect" parent="Select_Option"]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

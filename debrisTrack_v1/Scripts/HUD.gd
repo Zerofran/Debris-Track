@@ -1,28 +1,75 @@
 extends Control
 
-@onready var Date : Label = $Top/VBoxContainer/TopContainer/BarraSuperior/HBoxContainer/ActualDate
-var DiaSemana : Array = ["Domingo","Lunes", "Martes", "Miercoles", "Jueves", "Viernes", "Sabado"]
+#llamado de nodos simples
+@onready var Date : Label = $TopBar/VBoxContainer/TopContainer/BarraSuperior/VBoxContainer/HBoxContainer/Date/ActualDate
+@onready var SimulationDAte : Label = $TopBar/VBoxContainer/TopContainer/BarraSuperior/VBoxContainer/HBoxContainer/Date/SimulationDate
 @onready var menu : Node = $"../Camera_Control"
+
+#llamado de nodos de inspeccion de las zonas de instancias
+@onready var InstanceEnviroment_Debris : Node3D = $"../InstanceEnviroment/DebrisInstance" #aqui se instanciaran los debris
+@onready var InstanceEnviroment_Satelites : Node3D = $"../InstanceEnviroment/SatelitesInstance" #aqui se instanciaran los satelites
+@onready var InstanceEnviromen : Node3D = $"../InstanceEnviroment"
+
+
+#llamado de nodos de inspeccion
+@onready var Inspect1 = $SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/UpPanel/VBoxContainer/Inspect1_L_Up
+
+#variables de la top bar
+var DiaSemana : Array = ["Domingo","Lunes", "Martes", "Miercoles", "Jueves", "Viernes", "Sabado"]
 var menuVisiviliti : bool = true
+var internetConeccion: bool = false
+
+#variables de carga de datos en el boton de opsiones
+var Url : String = "user://"
+var archivos: Array = DirAccess.get_files_at(Url)
+@export var SelectData_Icon = preload("res://debrisTrack_v1/HUD/HUD Icon/import.png")
+@onready var selector : OptionButton = $TopBar/VBoxContainer/TopContainer/BarraSuperior/VBoxContainer/HBoxContainer/LoadData/SelectData
+@onready var OK : Button = $TopBar/VBoxContainer/TopContainer/BarraSuperior/VBoxContainer/HBoxContainer/LoadData/OK
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	Get_PositionISS()
-
+	if $TopBar.visible:
+		$SystemDebrisMenu.visible = false
+		menuVisiviliti = false
+	else:
+		$SystemDebrisMenu.visible = true
+		menuVisiviliti = true
+		pass
+	menu.menu = menuVisiviliti
+	
+#mostrando las ociones disponibles
+	opsiones()
 
 func _process(delta: float) -> void:
+	#decir la fecha actual
 	var DictionariDate = Time.get_date_dict_from_system()
-	Date.text =  DiaSemana[DictionariDate["weekday"]] + " " + str(DictionariDate["day"]) + "/" + str(DictionariDate["month"]) + "/" + str(DictionariDate["year"]) 
+	Date.text =  DiaSemana[DictionariDate["weekday"]] + " " + str(DictionariDate["day"]) + "/" + str(DictionariDate["month"]) + "/" + str(DictionariDate["year"])
+	Date.text = Date.text + " Fecha actual" 
+	#mostrar u ocultar el menu
+	if Input.is_action_just_pressed("Menu"):
+		SistemDebrisMenuVisible()
+
+#si hay coneccion a internet me retorna la posicion de la iss
+	if internetConeccion:
+		Get_PositionISS()
 	
-	if Input.is_action_just_pressed("M"):
-		menuVisiviliti = !menuVisiviliti
-		menu.menu = menuVisiviliti
-		$SystemDebris.visible = menuVisiviliti
+	if selector.get_selected_id() == 0:
+		OK.disabled = true
+	else:
+		OK.disabled = false
 		
+
+func  opsiones():
+	for i in archivos.size():
+		var item = archivos[i]
+		selector.add_item(item, i+1)
+		selector.set_item_icon(i+1, SelectData_Icon)
+	selector.select(0)
+	
 
 func Get_PositionISS():
 	# Create an HTTP request node and connect its completion signal.
-	var URL = "https://celestrak.org/NORAD/elements/gp.php?CATNR=25544&FORMAT=JSON"
+	var URL = "https://api.wheretheiss.at/v1/satellites/25544"
 	var http_request = $HTTPRequest
 	http_request.request_completed.connect(self._http_request_completed)
 
@@ -42,6 +89,29 @@ func Get_PositionISS():
 func _http_request_completed(result, response_code, headers, body):
 	$HTTPRequest.cancel_request()
 	var output = body.get_string_from_utf8()
-	# Will print the user agent string used by the HTTPRequest node (as recognized by httpbin.org).
-	print(output)
-	$SystemDebris/SplitContainer/VSplitPrincipal/RigthPanel/Label.text = str(output)
+	var JsonResult : JSON = JSON.new()
+	JsonResult.parse(output)
+	var response = JsonResult.get_data()
+
+
+func SistemDebrisMenuVisible():
+		menuVisiviliti = !menuVisiviliti
+		menu.menu = menuVisiviliti
+		$SystemDebrisMenu.visible = menuVisiviliti
+		$TopBar.visible = !menuVisiviliti
+	
+	
+func _on_timer_timeout() -> void:
+	pass
+
+func _on_internet_swhitch_toggled(toggled_on: bool) -> void:
+	internetConeccion = toggled_on
+
+
+func _on_ok_pressed() -> void:
+	CSV.setting(Url, CSV.encavezado, selector.get_item_text(selector.get_selected_id()))
+	var lista : Array = CSV._leer()
+	InstanceEnviroment_Debris.DebrisInstance = lista
+	InstanceEnviroment_Satelites.SateliteInstance = lista
+
+	

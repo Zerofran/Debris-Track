@@ -1,8 +1,9 @@
-[gd_scene load_steps=29 format=3 uid="uid://dli2o3acq5o5p"]
+[gd_scene load_steps=35 format=3 uid="uid://dli2o3acq5o5p"]
 
 [ext_resource type="Shader" uid="uid://dqrpjlvfh7kvx" path="res://debrisTrack_v1/Shader/NightAndDayTest2.tres" id="1_6k41k"]
 [ext_resource type="Script" path="res://Scripts/CamaraControl.gd" id="1_12dwo"]
 [ext_resource type="Script" path="res://debrisTrack_v1/Scripts/GloboTerraqueo.gd" id="1_hsqrm"]
+[ext_resource type="Script" path="res://debrisTrack_v1/Scripts/debris_track.gd" id="1_r576q"]
 [ext_resource type="Texture2D" uid="uid://bhf2360tpi0c5" path="res://debrisTrack_v1/IMG_Texture/8k_stars_milky_way.jpg" id="1_ro5hb"]
 [ext_resource type="Texture2D" uid="uid://cruuwqxueul0m" path="res://debrisTrack_v1/IMG_Texture/2k_earth_daymap.png" id="1_y5bwc"]
 [ext_resource type="Shader" uid="uid://dom8j45x3wfme" path="res://debrisTrack_v1/Shader/admosfera.tres" id="2_m1ewe"]
@@ -12,11 +13,23 @@
 [ext_resource type="Texture2D" uid="uid://cip454d6fxm1j" path="res://debrisTrack_v1/Shader/GradientFresnel.tres" id="9_tj6vh"]
 [ext_resource type="Script" path="res://debrisTrack_v1/Scripts/HUD.gd" id="11_px043"]
 [ext_resource type="StyleBox" uid="uid://c4y7ntcv0qygj" path="res://debrisTrack_v1/HUD/PanelStyle/PanelStyleBox.tres" id="11_qmxxn"]
+[ext_resource type="Script" path="res://debrisTrack_v1/Scripts/debris_instance.gd" id="12_ocn5r"]
+[ext_resource type="PackedScene" uid="uid://o16uot5ha6e1" path="res://debrisTrack_v1/body_instance.tscn" id="12_ombaq"]
 [ext_resource type="Texture2D" uid="uid://dyrtcg4euvpiq" path="res://debrisTrack_v1/HUD/HUD Icon/fastForward.png" id="13_41w1v"]
-[ext_resource type="Texture2D" uid="uid://ckb4vybynrc7x" path="res://debrisTrack_v1/HUD/HUD Icon/barsHorizontal.png" id="13_eaey7"]
 [ext_resource type="Texture2D" uid="uid://bq33hyraicw6p" path="res://debrisTrack_v1/HUD/HUD Icon/forward.png" id="13_xgt6s"]
+[ext_resource type="Script" path="res://debrisTrack_v1/Scripts/satelites_instance.gd" id="14_r8o6k"]
+[ext_resource type="Texture2D" uid="uid://c7q7qnp8uyw8" path="res://debrisTrack_v1/HUD/HUD Icon/import.png" id="15_3hcyw"]
 [ext_resource type="Texture2D" uid="uid://ccqwuuhf35bes" path="res://debrisTrack_v1/HUD/HUD Icon/signal3.png" id="16_0gtvd"]
-[ext_resource type="Texture2D" uid="uid://u2t4d6cfbj4t" path="res://debrisTrack_v1/HUD/HUD Icon/cross.png" id="17_6y8e2"]
+[ext_resource type="Texture2D" uid="uid://brpg8hvrom4ok" path="res://debrisTrack_v1/HUD/HUD Icon/home.png" id="17_0uhjv"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_30amf"]
+radius = 10.0
+height = 20.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h8kr5"]
+emission_enabled = true
+emission = Color(1, 0.450675, 0, 1)
+emission_energy_multiplier = 10.0
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_mcp7r"]
 panorama = ExtResource("1_ro5hb")
@@ -82,6 +95,7 @@ events = [SubResource("InputEventKey_a8nik")]
 size = Vector2(538, 362)
 
 [node name="Debris_Track" type="Node3D"]
+script = ExtResource("1_r576q")
 
 [node name="Entorno" type="Node" parent="."]
 
@@ -93,6 +107,11 @@ shadow_enabled = true
 
 [node name="Sun_Position" type="Node3D" parent="Entorno/Sol"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Entorno/Sol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 200)
+mesh = SubResource("SphereMesh_30amf")
+surface_material_override/0 = SubResource("StandardMaterial3D_h8kr5")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="Entorno"]
 environment = SubResource("Environment_apkdq")
@@ -121,6 +140,48 @@ script = ExtResource("1_12dwo")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.53297)
 current = true
 
+[node name="InstanceEnviroment" type="Node3D" parent="."]
+
+[node name="DebrisInstance" type="Node3D" parent="InstanceEnviroment"]
+script = ExtResource("12_ocn5r")
+
+[node name="BodyInstance5" parent="InstanceEnviroment/DebrisInstance" instance=ExtResource("12_ombaq")]
+transform = Transform3D(0.858554, -0.1183, 0.498888, 0.102285, 0.992978, 0.0594359, -0.502416, 0, 0.864626, 0, 7.24432, -3.31473)
+nombre = "Debris_1"
+
+[node name="BodyInstance6" parent="InstanceEnviroment/DebrisInstance" instance=ExtResource("12_ombaq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.98639, 7.24432, 1.64613)
+nombre = "Debris_2"
+
+[node name="BodyInstance7" parent="InstanceEnviroment/DebrisInstance" instance=ExtResource("12_ombaq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.94922, -3.63779)
+nombre = "Debris_3"
+
+[node name="BodyInstance8" parent="InstanceEnviroment/DebrisInstance" instance=ExtResource("12_ombaq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.28725, 2.16176)
+nombre = "Supermasivo"
+
+[node name="SatelitesInstance" type="Node3D" parent="InstanceEnviroment"]
+script = ExtResource("14_r8o6k")
+
+[node name="BodyInstance" parent="InstanceEnviroment/SatelitesInstance" instance=ExtResource("12_ombaq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.69537, -10.2858)
+nombre = "Tango"
+
+[node name="BodyInstance2" parent="InstanceEnviroment/SatelitesInstance" instance=ExtResource("12_ombaq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 18.1077, 0)
+nombre = "macha"
+
+[node name="BodyInstance3" parent="InstanceEnviroment/SatelitesInstance" instance=ExtResource("12_ombaq")]
+transform = Transform3D(1, 0, 0, 0, 0.751333, 0.659923, 0, -0.659923, 0.751333, 0, 9.69537, 9.25682)
+nombre = "Goldum"
+
+[node name="BodyInstance4" parent="InstanceEnviroment/SatelitesInstance" instance=ExtResource("12_ombaq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.69377, 0)
+nombre = "boyager"
+
+[node name="NetworkInstance" type="Node3D" parent="InstanceEnviroment"]
+
 [node name="HUD" type="Control" parent="."]
 layout_mode = 3
 anchors_preset = 15
@@ -131,7 +192,7 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("11_px043")
 
-[node name="Top" type="Control" parent="HUD"]
+[node name="TopBar" type="Control" parent="HUD"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -140,7 +201,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HUD/Top"]
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/TopBar"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -149,81 +210,184 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="HSeparator" type="HSeparator" parent="HUD/Top/VBoxContainer"]
+[node name="HSeparator" type="HSeparator" parent="HUD/TopBar/VBoxContainer"]
 clip_children = 1
 layout_mode = 2
 size_flags_vertical = 3
-size_flags_stretch_ratio = 0.1
+size_flags_stretch_ratio = 0.15
 mouse_filter = 1
 
-[node name="TopContainer" type="HBoxContainer" parent="HUD/Top/VBoxContainer"]
+[node name="TopContainer" type="HBoxContainer" parent="HUD/TopBar/VBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 3
+size_flags_stretch_ratio = 1.2
 alignment = 1
 
-[node name="VSeparator2" type="VSeparator" parent="HUD/Top/VBoxContainer/TopContainer"]
+[node name="VSeparator2" type="VSeparator" parent="HUD/TopBar/VBoxContainer/TopContainer"]
 clip_children = 1
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.04
 
-[node name="BarraSuperior" type="Panel" parent="HUD/Top/VBoxContainer/TopContainer"]
+[node name="BarraSuperior" type="Panel" parent="HUD/TopBar/VBoxContainer/TopContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 2.45
 theme_override_styles/panel = ExtResource("11_qmxxn")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="HUD/Top/VBoxContainer/TopContainer/BarraSuperior"]
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/TopBar/VBoxContainer/TopContainer/BarraSuperior"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="HSeparator2" type="HSeparator" parent="HUD/TopBar/VBoxContainer/TopContainer/BarraSuperior/VBoxContainer"]
+clip_children = 1
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HUD/TopBar/VBoxContainer/TopContainer/BarraSuperior/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 10
 alignment = 2
 
-[node name="Menu" type="TextureButton" parent="HUD/Top/VBoxContainer/TopContainer/BarraSuperior/HBoxContainer"]
+[node name="VSeparator" type="VSeparator" parent="HUD/TopBar/VBoxContainer/TopContainer/BarraSuperior/VBoxContainer/HBoxContainer"]
+clip_children = 1
 layout_mode = 2
-toggle_mode = true
-shortcut = SubResource("Shortcut_em7ay")
-texture_normal = ExtResource("13_eaey7")
-stretch_mode = 6
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.02
 
-[node name="ActualDate" type="Label" parent="HUD/Top/VBoxContainer/TopContainer/BarraSuperior/HBoxContainer"]
+[node name="Date" type="VBoxContainer" parent="HUD/TopBar/VBoxContainer/TopContainer/BarraSuperior/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.8
+
+[node name="ActualDate" type="Label" parent="HUD/TopBar/VBoxContainer/TopContainer/BarraSuperior/VBoxContainer/HBoxContainer/Date"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 24
+text = "Aqui se vera la fecha actual"
+
+[node name="SimulationDate" type="Label" parent="HUD/TopBar/VBoxContainer/TopContainer/BarraSuperior/VBoxContainer/HBoxContainer/Date"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 24
+text = "Aqui se vera la fecha simulada"
+
+[node name="LoadData" type="HBoxContainer" parent="HUD/TopBar/VBoxContainer/TopContainer/BarraSuperior/VBoxContainer/HBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="FastTime" type="TextureButton" parent="HUD/Top/VBoxContainer/TopContainer/BarraSuperior/HBoxContainer"]
+[node name="SelectData" type="OptionButton" parent="HUD/TopBar/VBoxContainer/TopContainer/BarraSuperior/VBoxContainer/HBoxContainer/LoadData"]
 layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.5
+focus_mode = 0
+alignment = 1
+autowrap_mode = 2
+selected = 0
+allow_reselect = true
+item_count = 1
+popup/item_0/text = "---Select Data---"
+popup/item_0/disabled = true
+popup/item_0/separator = true
+
+[node name="OK" type="Button" parent="HUD/TopBar/VBoxContainer/TopContainer/BarraSuperior/VBoxContainer/HBoxContainer/LoadData"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.2
+focus_mode = 0
+text = "Cargar
+Datos"
+icon = ExtResource("15_3hcyw")
+autowrap_mode = 2
+expand_icon = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/TopBar/VBoxContainer/TopContainer/BarraSuperior/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.01
+
+[node name="InternetSignal" type="TextureProgressBar" parent="HUD/TopBar/VBoxContainer/TopContainer/BarraSuperior/VBoxContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+fill_mode = 2
+nine_patch_stretch = true
+texture_under = ExtResource("16_0gtvd")
+texture_progress = ExtResource("16_0gtvd")
+tint_under = Color(0, 0, 0, 1)
+
+[node name="InternetSwhitch" type="CheckButton" parent="HUD/TopBar/VBoxContainer/TopContainer/BarraSuperior/VBoxContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.02
+focus_mode = 0
+text = "OF"
+alignment = 2
+
+[node name="VSeparator2" type="VSeparator" parent="HUD/TopBar/VBoxContainer/TopContainer/BarraSuperior/VBoxContainer/HBoxContainer"]
+clip_children = 1
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.02
+
+[node name="HSeparator" type="HSeparator" parent="HUD/TopBar/VBoxContainer/TopContainer/BarraSuperior/VBoxContainer"]
+clip_children = 1
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VSeparator3" type="VSeparator" parent="HUD/TopBar/VBoxContainer/TopContainer"]
+clip_children = 1
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.04
+
+[node name="HSeparator2" type="HSeparator" parent="HUD/TopBar/VBoxContainer"]
+clip_children = 1
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 8.0
+mouse_filter = 2
+
+[node name="DawnContainer" type="HBoxContainer" parent="HUD/TopBar/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="Volver" type="TextureButton" parent="HUD/TopBar/VBoxContainer/DawnContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+toggle_mode = true
+shortcut = SubResource("Shortcut_em7ay")
+texture_normal = ExtResource("17_0uhjv")
+stretch_mode = 6
+
+[node name="FastTime2" type="TextureButton" parent="HUD/TopBar/VBoxContainer/DawnContainer"]
+layout_mode = 2
+size_flags_vertical = 3
 toggle_mode = true
 shortcut = SubResource("Shortcut_em7ay")
 texture_normal = ExtResource("13_xgt6s")
 texture_pressed = ExtResource("13_41w1v")
 stretch_mode = 6
 
-[node name="TextureProgressBar" type="TextureProgressBar" parent="HUD/Top/VBoxContainer/TopContainer/BarraSuperior/HBoxContainer"]
-layout_mode = 2
-texture_under = ExtResource("16_0gtvd")
-texture_progress = ExtResource("16_0gtvd")
-tint_under = Color(0, 0, 0, 1)
-
-[node name="CheckButton" type="CheckButton" parent="HUD/Top/VBoxContainer/TopContainer/BarraSuperior/HBoxContainer"]
-layout_mode = 2
-
-[node name="VSeparator3" type="VSeparator" parent="HUD/Top/VBoxContainer/TopContainer"]
-clip_children = 1
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_stretch_ratio = 0.04
-
-[node name="HSeparator2" type="HSeparator" parent="HUD/Top/VBoxContainer"]
+[node name="HSeparator3" type="HSeparator" parent="HUD/TopBar/VBoxContainer"]
 clip_children = 1
 layout_mode = 2
 size_flags_vertical = 3
-size_flags_stretch_ratio = 10.0
-mouse_filter = 2
+size_flags_stretch_ratio = 0.15
+mouse_filter = 1
 
-[node name="SystemDebris" type="Control" parent="HUD"]
+[node name="SystemDebrisMenu" type="Control" parent="HUD"]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -232,7 +396,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="SplitContainer" type="SplitContainer" parent="HUD/SystemDebris"]
+[node name="SplitContainer" type="SplitContainer" parent="HUD/SystemDebrisMenu"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -240,19 +404,19 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VSplitPrincipal" type="HSplitContainer" parent="HUD/SystemDebris/SplitContainer"]
+[node name="VSplitPrincipal" type="HSplitContainer" parent="HUD/SystemDebrisMenu/SplitContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
 split_offset = 570
 
-[node name="VSplitLeftContainer" type="VSplitContainer" parent="HUD/SystemDebris/SplitContainer/VSplitPrincipal"]
+[node name="VSplitLeftContainer" type="VSplitContainer" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal"]
 layout_mode = 2
 split_offset = 315
 
-[node name="UpPanel" type="Panel" parent="HUD/SystemDebris/SplitContainer/VSplitPrincipal/VSplitLeftContainer"]
+[node name="UpPanel" type="Panel" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer"]
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HUD/SystemDebris/SplitContainer/VSplitPrincipal/VSplitLeftContainer/UpPanel"]
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/UpPanel"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -260,31 +424,64 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="TextureButton" type="TextureButton" parent="HUD/SystemDebris/SplitContainer/VSplitPrincipal/VSplitLeftContainer/UpPanel/VBoxContainer"]
-layout_mode = 2
-size_flags_vertical = 3
-texture_normal = ExtResource("17_6y8e2")
-ignore_texture_size = true
-stretch_mode = 4
-
-[node name="Panel" type="Panel" parent="HUD/SystemDebris/SplitContainer/VSplitPrincipal/VSplitLeftContainer/UpPanel/VBoxContainer"]
+[node name="Inspect1_L_Up" type="Panel" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/UpPanel/VBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 3.56
 
-[node name="DawnPanel" type="Panel" parent="HUD/SystemDebris/SplitContainer/VSplitPrincipal/VSplitLeftContainer"]
-layout_mode = 2
-
-[node name="RigthPanel" type="Panel" parent="HUD/SystemDebris/SplitContainer/VSplitPrincipal"]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="HUD/SystemDebris/SplitContainer/VSplitPrincipal/RigthPanel"]
+[node name="ScrollContainer" type="ScrollContainer" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/UpPanel/VBoxContainer/Inspect1_L_Up"]
+custom_minimum_size = Vector2(100, 100)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="VContainer1" type="VBoxContainer" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/UpPanel/VBoxContainer/Inspect1_L_Up/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Inspect2_L_Dawn" type="Panel" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer"]
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect2_L_Dawn"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VContainer2" type="VBoxContainer" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect2_L_Dawn/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Inspect3_R" type="Panel" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal"]
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/Inspect3_R"]
+custom_minimum_size = Vector2(200, 400)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VContainer3" type="VBoxContainer" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/Inspect3_R/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/Inspect3_R/ScrollContainer/VContainer3"]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_vertical = 6
+text = "test"
 label_settings = SubResource("LabelSettings_b7wdk")
 autowrap_mode = 3
 
@@ -304,7 +501,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="Area2D" type="Area2D" parent="HUD/CollisionCentered"]
-position = Vector2(20, 16)
+position = Vector2(20, 27)
 priority = 1
 metadata/_edit_group_ = true
 
@@ -314,5 +511,12 @@ shape = SubResource("RectangleShape2D_tncre")
 
 [node name="HTTPRequest" type="HTTPRequest" parent="HUD"]
 
+[node name="Timer" type="Timer" parent="HUD"]
+wait_time = 1.5
+autostart = true
+
+[connection signal="pressed" from="HUD/TopBar/VBoxContainer/TopContainer/BarraSuperior/VBoxContainer/HBoxContainer/LoadData/OK" to="HUD" method="_on_ok_pressed"]
+[connection signal="toggled" from="HUD/TopBar/VBoxContainer/TopContainer/BarraSuperior/VBoxContainer/HBoxContainer/VBoxContainer/InternetSwhitch" to="HUD" method="_on_internet_swhitch_toggled"]
 [connection signal="mouse_entered" from="HUD/CollisionCentered/Area2D" to="Camera_Control" method="_on_area_2d_mouse_entered"]
 [connection signal="mouse_exited" from="HUD/CollisionCentered/Area2D" to="Camera_Control" method="_on_area_2d_mouse_exited"]
+[connection signal="timeout" from="HUD/Timer" to="HUD" method="_on_timer_timeout"]

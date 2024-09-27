@@ -1,8 +1,9 @@
 extends Node
 
 var doc = "res://"
-var lectura
 var titulos = ["nombre", "edad"]
+const  encavezado : Array = ["Id", "Nombre", "Tipo", "masa", "posicion", "altura", "asce recta i", "asce recta f",
+"Declin i", "Declin f", "Vel angular", "Vel Tangencial", "Fecha", "Fecha Juliana", "Tiempo UTC"]
 
 # esta funcion setea los parametros con los que se van a trabajar asi que se debe ejecutar primero
 func  setting(Url:String, Titulos: Array, Name: String = "defaul.csv"):
@@ -19,7 +20,7 @@ func _escribir(Datos: Array = []):
 		print(documento.size(), " tama;o del doc")
 	else:
 		for i in documento.size():
-			var datos = documento[i]
+			var datos : Array = documento[i]
 			file.store_csv_line(datos, ";")
 
 	if Datos != []:
@@ -70,3 +71,14 @@ func _borrar(valor) -> void:
 	var borrar: Array = _leer()
 	datos.erase(borrar[valor])
 	_Re_escribir(datos)
+
+func filtroPorTipo(lista: Array, Tipo:String = "debris") -> Array:
+	var ResultadoFiltrado : Array
+	for i in lista.size():
+		lista[i]
+		if i != 0:
+			for a in lista[i].size():
+				if lista[i][a] == Tipo:
+					ResultadoFiltrado.append_array(lista[i])
+					
+	return ResultadoFiltrado

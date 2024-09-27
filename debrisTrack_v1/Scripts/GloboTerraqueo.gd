@@ -18,6 +18,3 @@ func _process(delta):
 	#Mandar la posicion del sol a la tierra
 	tierra.get_active_material(0).set_shader_parameter("Objeto", sol.global_position)
 	Admosfera.get_active_material(0).set_shader_parameter("Objeto", sol.global_position)
-	
-	
-	#tierra.rotate_y(angle_Rad)

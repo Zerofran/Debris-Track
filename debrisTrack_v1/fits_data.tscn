@@ -1,9 +1,12 @@
-[gd_scene load_steps=12 format=3 uid="uid://db1l0idji1434"]
+[gd_scene load_steps=15 format=3 uid="uid://db1l0idji1434"]
 
 [ext_resource type="LabelSettings" uid="uid://drdy5fbicno0u" path="res://debrisTrack_v1/Extras/label_set_font.tres" id="1_30sqk"]
 [ext_resource type="Script" path="res://debrisTrack_v1/Scripts/fits_saveData.gd" id="1_nb0po"]
+[ext_resource type="Texture2D" uid="uid://djsuif28qkiat" path="res://debrisTrack_v1/HUD/GrapicsIcon/satellite_C.png" id="3_j482o"]
+[ext_resource type="Texture2D" uid="uid://d3sri6k1ca85c" path="res://debrisTrack_v1/HUD/GrapicsIcon/meteor_detailedLarge.png" id="3_qufjd"]
 [ext_resource type="Texture2D" uid="uid://bmyuhtfljlkri" path="res://debrisTrack_v1/HUD/HUD Icon/save.png" id="3_t4j7n"]
 [ext_resource type="Texture2D" uid="uid://c13bsqgbjpv43" path="res://debrisTrack_v1/HUD/HUD Icon/return.png" id="4_h4cvc"]
+[ext_resource type="Script" path="res://debrisTrack_v1/Scripts/RestriccionInput.gd" id="5_ks7xy"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_mnbpd"]
 font_size = 28
@@ -140,6 +143,7 @@ label_settings = ExtResource("1_30sqk")
 
 [node name="Basedatos_Container" type="HBoxContainer" parent="VBoxContainer/UI_Hbox/Imput_container"]
 layout_mode = 2
+size_flags_stretch_ratio = 0.5
 
 [node name="baseDatos_input" type="LineEdit" parent="VBoxContainer/UI_Hbox/Imput_container/Basedatos_Container"]
 layout_mode = 2
@@ -165,12 +169,34 @@ label_settings = ExtResource("1_30sqk")
 
 [node name="Select_data" type="OptionButton" parent="VBoxContainer/UI_Hbox/Imput_container"]
 layout_mode = 2
+size_flags_stretch_ratio = 0.5
 theme_override_font_sizes/font_size = 18
 alignment = 1
+autowrap_mode = 2
+expand_icon = true
 selected = 0
 item_count = 1
 popup/item_0/text = "----Select all----"
 popup/item_0/separator = true
+
+[node name="Select_Type" type="OptionButton" parent="VBoxContainer/UI_Hbox/Imput_container"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.5
+theme_override_font_sizes/font_size = 18
+alignment = 1
+autowrap_mode = 2
+expand_icon = true
+selected = 0
+item_count = 3
+popup/item_0/text = "----Seleccione el tipo de objeto----"
+popup/item_0/separator = true
+popup/item_1/text = "debris"
+popup/item_1/icon = ExtResource("3_qufjd")
+popup/item_1/id = 1
+popup/item_2/text = "satelite"
+popup/item_2/icon = ExtResource("3_j482o")
+popup/item_2/id = 2
 
 [node name="Campo3" type="Label" parent="VBoxContainer/UI_Hbox/Imput_container"]
 layout_mode = 2
@@ -184,7 +210,10 @@ layout_mode = 2
 layout_mode = 2
 placeholder_text = "Dia"
 alignment = 1
+max_length = 2
+virtual_keyboard_type = 2
 caret_blink = true
+script = ExtResource("5_ks7xy")
 
 [node name="fleca" type="Label" parent="VBoxContainer/UI_Hbox/Imput_container/Fecha_avistamiento"]
 layout_mode = 2
@@ -195,7 +224,10 @@ label_settings = ExtResource("1_30sqk")
 layout_mode = 2
 placeholder_text = "Mes"
 alignment = 1
+max_length = 2
+virtual_keyboard_type = 2
 caret_blink = true
+script = ExtResource("5_ks7xy")
 
 [node name="fleca2" type="Label" parent="VBoxContainer/UI_Hbox/Imput_container/Fecha_avistamiento"]
 layout_mode = 2
@@ -206,7 +238,10 @@ label_settings = ExtResource("1_30sqk")
 layout_mode = 2
 placeholder_text = "Año"
 alignment = 1
+max_length = 4
+virtual_keyboard_type = 2
 caret_blink = true
+script = ExtResource("5_ks7xy")
 
 [node name="FechaJuliana" type="LineEdit" parent="VBoxContainer/UI_Hbox/Imput_container/Fecha_avistamiento"]
 visible = false
@@ -219,6 +254,7 @@ clear_button_enabled = true
 caret_blink = true
 caret_mid_grapheme = true
 language = "es"
+script = ExtResource("5_ks7xy")
 
 [node name="format_date" type="CheckBox" parent="VBoxContainer/UI_Hbox/Imput_container/Fecha_avistamiento"]
 layout_mode = 2
@@ -240,6 +276,7 @@ layout_mode = 2
 placeholder_text = "13"
 alignment = 1
 caret_blink = true
+script = ExtResource("5_ks7xy")
 
 [node name="Label" type="Label" parent="VBoxContainer/UI_Hbox/Imput_container/Tiempo_avistamiento"]
 layout_mode = 2
@@ -251,6 +288,7 @@ layout_mode = 2
 placeholder_text = "45"
 alignment = 1
 caret_blink = true
+script = ExtResource("5_ks7xy")
 
 [node name="Label2" type="Label" parent="VBoxContainer/UI_Hbox/Imput_container/Tiempo_avistamiento"]
 layout_mode = 2
@@ -261,6 +299,7 @@ label_settings = ExtResource("1_30sqk")
 layout_mode = 2
 placeholder_text = "24"
 alignment = 1
+script = ExtResource("5_ks7xy")
 
 [node name="VSeparator" type="VSeparator" parent="VBoxContainer/UI_Hbox/Imput_container/Tiempo_avistamiento"]
 layout_mode = 2
@@ -292,6 +331,7 @@ label_settings = ExtResource("1_30sqk")
 layout_mode = 2
 placeholder_text = "6"
 alignment = 2
+script = ExtResource("5_ks7xy")
 
 [node name="Label" type="Label" parent="VBoxContainer/UI_Hbox/Imput_container/Ascencion_recta"]
 layout_mode = 2
@@ -302,6 +342,7 @@ label_settings = ExtResource("1_30sqk")
 layout_mode = 2
 placeholder_text = "8"
 alignment = 1
+script = ExtResource("5_ks7xy")
 
 [node name="Label2" type="Label" parent="VBoxContainer/UI_Hbox/Imput_container/Ascencion_recta"]
 layout_mode = 2
@@ -484,7 +525,6 @@ size_flags_stretch_ratio = 0.5
 [node name="Extraer_info" type="Button" parent="VBoxContainer/UI_Hbox/Output_container"]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 3
 size_flags_stretch_ratio = 0.1
 text = "Extraer informacion"
 icon = ExtResource("3_t4j7n")
