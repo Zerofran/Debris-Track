@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://dsgsntgw3o7py" path="res://debrisTrack_v1/IMG_Texture/2k_earth_normal.jpg" id="7_wlo28"]
 [ext_resource type="Shader" uid="uid://dom8j45x3wfme" path="res://debrisTrack_v1/Shader/admosfera.tres" id="8_qh5fk"]
 [ext_resource type="Texture2D" uid="uid://cip454d6fxm1j" path="res://debrisTrack_v1/Shader/GradientFresnel.tres" id="9_yidkc"]
-[ext_resource type="Script" path="res://Scripts/CamaraControl.gd" id="10_7us3y"]
+[ext_resource type="Script" path="res://debrisTrack_v1/Scripts/CamaraControl.gd" id="10_7us3y"]
 [ext_resource type="StyleBox" uid="uid://c4y7ntcv0qygj" path="res://debrisTrack_v1/HUD/PanelStyle/PanelStyleBox.tres" id="11_0eig8"]
 
 [sub_resource type="SystemFont" id="SystemFont_lsjbm"]

@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://bpumndrdcoxhd"]
+
+[ext_resource type="Script" path="res://debrisTrack_v1/Scripts/body_instance.gd" id="1_8w3oq"]
+[ext_resource type="Texture2D" uid="uid://d3sri6k1ca85c" path="res://debrisTrack_v1/HUD/GrapicsIcon/meteor_detailedLarge.png" id="2_slvf3"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_7lkvx"]
+
+[node name="BodyInstance" type="RigidBody3D"]
+linear_velocity = Vector3(-0.555, 0, 0.54)
+script = ExtResource("1_8w3oq")
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+billboard = 1
+texture = ExtResource("2_slvf3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_7lkvx")

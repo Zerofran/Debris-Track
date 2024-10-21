@@ -3,7 +3,7 @@ extends Node3D
 #region Variables
 @export var sencivilidad : int = 5
 @onready var Camara3d: Node = $Camera3D
-@export var Aceleracio : int = 15
+@export var Aceleracion : int = 15
 var mausMovemen = false
 var Drag : bool = false
 var clickFuera : bool = false
@@ -41,16 +41,16 @@ func _input(event):
 #region Zoom de la camara
 	if menu == false:
 		if Input.is_action_pressed("Zoom+"):
-			Camara3d.position.z -= 5 * get_process_delta_time()
-		elif Input.is_action_pressed("Zoom-"):
 			Camara3d.position.z += 5 * get_process_delta_time()
+		elif Input.is_action_pressed("Zoom-"):
+			Camara3d.position.z -= 5 * get_process_delta_time()
 			
 #endregion
 
 func _process(_delta):
 
-	rotation_degrees.y = lerp(rotation_degrees.y, rad_to_deg(rotation.y), _delta * Aceleracio)
-	rotation_degrees.x = lerp(rotation_degrees.x, rad_to_deg(rotation.x), _delta * Aceleracio)
+	rotation_degrees.y = lerp(rotation_degrees.y, rad_to_deg(rotation.y), _delta * Aceleracion)
+	rotation_degrees.x = lerp(rotation_degrees.x, rad_to_deg(rotation.x), _delta * Aceleracion)
 	# Bloqueando la posicision de la camara durante el Zoom
 	Camara3d.position.z =  clamp(Camara3d.position.z, 1.5, 10)
 
@@ -59,3 +59,4 @@ func _on_area_2d_mouse_entered():
 	
 func _on_area_2d_mouse_exited():
 	Drag = false
+	

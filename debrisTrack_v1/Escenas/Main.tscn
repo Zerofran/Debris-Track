@@ -318,7 +318,9 @@ alignment = 1
 
 [node name="Fits_data" type="Button" parent="Select_Option/ButonConteiner/Button"]
 layout_mode = 2
-tooltip_text = "Cree una base de datos CSV para registrar los debris que se van a incluir en la simulacion"
+tooltip_text = "Cree una base de datos CSV para 
+registrar los debris que se van a 
+incluir en la simulacion"
 focus_mode = 0
 theme_override_font_sizes/font_size = 40
 theme_override_styles/hover = ExtResource("10_xwnqo")
@@ -336,7 +338,7 @@ theme_override_font_sizes/font_size = 40
 theme_override_styles/hover = ExtResource("10_xwnqo")
 theme_override_styles/pressed = ExtResource("11_7glcg")
 theme_override_styles/normal = ExtResource("11_i16pw")
-text = "Vusualizador de CSV"
+text = "Visualizador de CSV"
 icon = ExtResource("15_2xxkr")
 
 [node name="Simulation" type="Button" parent="Select_Option/ButonConteiner/Button"]
@@ -379,6 +381,7 @@ offset_top = -33.0
 grow_horizontal = 0
 grow_vertical = 0
 text = "Info"
+underline = 1
 uri = "https://docs.godotengine.org/en/4.2/tutorials/plugins/running_code_in_the_editor.html"
 structured_text_bidi_override = 1
 

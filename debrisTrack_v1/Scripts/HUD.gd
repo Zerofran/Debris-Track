@@ -28,6 +28,8 @@ var archivos: Array = DirAccess.get_files_at(Url)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	$CollisionCentered.visible = true
+	
 	if $TopBar.visible:
 		$SystemDebrisMenu.visible = false
 		menuVisiviliti = false
@@ -57,8 +59,7 @@ func _process(delta: float) -> void:
 		OK.disabled = true
 	else:
 		OK.disabled = false
-		
-
+	
 func  opsiones():
 	for i in archivos.size():
 		var item = archivos[i]
@@ -66,7 +67,6 @@ func  opsiones():
 		selector.set_item_icon(i+1, SelectData_Icon)
 	selector.select(0)
 	
-
 func Get_PositionISS():
 	# Create an HTTP request node and connect its completion signal.
 	var URL = "https://api.wheretheiss.at/v1/satellites/25544"
@@ -84,8 +84,8 @@ func Get_PositionISS():
 	error = http_request.request(URL, [], HTTPClient.METHOD_POST, body)
 	if error != OK:
 		push_error("An error occurred in the HTTP request.")
-
 # Called when the HTTP request is completed.
+
 func _http_request_completed(result, response_code, headers, body):
 	$HTTPRequest.cancel_request()
 	var output = body.get_string_from_utf8()
@@ -93,25 +93,20 @@ func _http_request_completed(result, response_code, headers, body):
 	JsonResult.parse(output)
 	var response = JsonResult.get_data()
 
-
 func SistemDebrisMenuVisible():
 		menuVisiviliti = !menuVisiviliti
 		menu.menu = menuVisiviliti
 		$SystemDebrisMenu.visible = menuVisiviliti
 		$TopBar.visible = !menuVisiviliti
 	
-	
 func _on_timer_timeout() -> void:
 	pass
 
 func _on_internet_swhitch_toggled(toggled_on: bool) -> void:
-	internetConeccion = toggled_on
-
+	pass
 
 func _on_ok_pressed() -> void:
 	CSV.setting(Url, CSV.encavezado, selector.get_item_text(selector.get_selected_id()))
 	var lista : Array = CSV._leer()
 	InstanceEnviroment_Debris.DebrisInstance = lista
 	InstanceEnviroment_Satelites.SateliteInstance = lista
-
-	

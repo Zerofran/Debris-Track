@@ -5,7 +5,7 @@ extends Control
 @onready var ok = $Contenedor/Contenedor/ajustes/Ok
 @onready var ver_datos = $Contenedor/Contenedor/visualizar/ver_datos
 var labelseting = preload("res://debrisTrack_v1/Extras/label_set_font2.tres")
-var Main = load("res://debrisTrack_v1/Main.tscn") #main
+var Main = load("res://debrisTrack_v1/Escenas/Main.tscn") #main
 
 #-------------------------------Importar script-----------------------------------------------------
 	# esto da acceso a las funciones para modificar los .csv

@@ -52,7 +52,7 @@ var Declinacion : Array
 var nombreDebris : String = "Debris_"
 var stadoFormat : bool = false
 #-----------------------------------Cambio de escena---------------------------------------------
-var Main = load("res://debrisTrack_v1/Main.tscn")
+var Main = load("res://debrisTrack_v1/Escenas/Main.tscn")
 #---------------------------------------------------------------------------------------------------
 func _ready():
 	

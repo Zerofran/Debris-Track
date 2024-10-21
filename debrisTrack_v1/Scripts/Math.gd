@@ -18,22 +18,13 @@ func _ready():
 #-------------------------------Ecuaciones Fisicas y matematicas-----------------------------------
 
 #la fuerza que 2 ejerce en 1 o el cuerpo que llame la funcion
-func GravityNewton(mass_1: float, mass_2: float, pos_i: Vector3, pos_f: Vector3, Escala: int = 10, debris: bool = true):
-	if debris:
-		var r = pos_f - pos_i
-		var V_absoluto = r.length()
-		var V_absoluto_cubo = pow(V_absoluto, 3)
-		var masas = mass_1 * tierraMasa 
-		var parte1 = ( masas/V_absoluto_cubo)
-		var F = r * parte1 * G
-		return F * Escala
-	else:
+func GravityNewton(mass_1: float, mass_2: float, pos_i: Vector3, pos_f: Vector3, Escala: int = 1) -> Vector3:
 		var r = pos_f - pos_i
 		var V_absoluto = r.length()
 		var V_absoluto_cubo = pow(V_absoluto, 3)
 		var masas = mass_1 * mass_2 
 		var parte1 = ( masas/V_absoluto_cubo)
-		var F = r * parte1 * G
+		var F = r.normalized() * parte1 * G
 		return F * Escala
 	
 #region Transformacione
@@ -129,7 +120,6 @@ func julian_to_gregorianPrueba(julian_day: float):
 
 #endregion
 
-
 #region esta parte controla la conversion entre fechas
 func gregoriano_a_juliano(dia: int, mes: int, año: int, hora: int, minutos: int, segundos: float) -> float:
 	# Ajuste de mes y año para el calendario astronómico
@@ -199,7 +189,6 @@ func juliano_a_gregoriano(dia_juliano: float) -> Dictionary:
 	}
 #endregion
 
-#---------------------------------------------------------------------------------------------------
 #---------------------------------------------------------------------------------------------------
 #endregion
 

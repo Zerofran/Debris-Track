@@ -2,17 +2,18 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dtmqw1do21csj"
-path.s3tc="res://.godot/imported/Imagen2.png-80a16fbdf6754bc6ba15734f3c7f8fa8.s3tc.ctex"
+uid="uid://cawvi3pf3raux"
+path.s3tc="res://.godot/imported/sol.jpg-911c9e642871151400217b6129926c96.s3tc.ctex"
+path.etc2="res://.godot/imported/sol.jpg-911c9e642871151400217b6129926c96.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
-source_file="res://IMG/Imagen2.png"
-dest_files=["res://.godot/imported/Imagen2.png-80a16fbdf6754bc6ba15734f3c7f8fa8.s3tc.ctex"]
+source_file="res://debrisTrack_v1/IMG_Texture/sol.jpg"
+dest_files=["res://.godot/imported/sol.jpg-911c9e642871151400217b6129926c96.s3tc.ctex", "res://.godot/imported/sol.jpg-911c9e642871151400217b6129926c96.etc2.ctex"]
 
 [params]
 
