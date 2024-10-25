@@ -1,4 +1,4 @@
-[gd_scene load_steps=35 format=3 uid="uid://dli2o3acq5o5p"]
+[gd_scene load_steps=38 format=3 uid="uid://dli2o3acq5o5p"]
 
 [ext_resource type="Shader" uid="uid://dqrpjlvfh7kvx" path="res://debrisTrack_v1/Shader/NightAndDayTest2.tres" id="1_6k41k"]
 [ext_resource type="Script" path="res://debrisTrack_v1/Scripts/CamaraControl.gd" id="1_12dwo"]
@@ -21,6 +21,9 @@
 [ext_resource type="Texture2D" uid="uid://c7q7qnp8uyw8" path="res://debrisTrack_v1/HUD/HUD Icon/import.png" id="15_3hcyw"]
 [ext_resource type="Texture2D" uid="uid://ccqwuuhf35bes" path="res://debrisTrack_v1/HUD/HUD Icon/signal3.png" id="16_0gtvd"]
 [ext_resource type="Texture2D" uid="uid://brpg8hvrom4ok" path="res://debrisTrack_v1/HUD/HUD Icon/home.png" id="17_0uhjv"]
+[ext_resource type="StyleBox" uid="uid://cuf5xh4ao0e5q" path="res://debrisTrack_v1/Panel Theme/PanelTheme1.tres" id="22_1f50t"]
+[ext_resource type="Texture2D" uid="uid://u2t4d6cfbj4t" path="res://debrisTrack_v1/HUD/HUD Icon/cross.png" id="23_x6ju1"]
+[ext_resource type="Texture2D" uid="uid://cmuta3wwf88ct" path="res://debrisTrack_v1/HUD/HUD Icon/zoom.png" id="24_h267i"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_30amf"]
 radius = 10.0
@@ -379,16 +382,19 @@ grow_vertical = 2
 [node name="VSplitPrincipal" type="HSplitContainer" parent="HUD/SystemDebrisMenu/SplitContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
-split_offset = 570
+split_offset = 400
 
 [node name="VSplitLeftContainer" type="VSplitContainer" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal"]
 layout_mode = 2
-split_offset = 140
+theme_override_constants/separation = -10
+theme_override_constants/autohide = 1
+split_offset = 95
 
-[node name="UpPanel" type="Panel" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer"]
+[node name="Inspect1_L_Up" type="Panel" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer"]
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/UpPanel"]
+[node name="ScrollContainer" type="ScrollContainer" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect1_L_Up"]
+custom_minimum_size = Vector2(60, 60)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -396,51 +402,116 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Inspect1_L_Up" type="Panel" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/UpPanel/VBoxContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect1_L_Up/ScrollContainer"]
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="HSeparator" type="HSeparator" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect1_L_Up/ScrollContainer/VBoxContainer"]
+clip_children = 1
 layout_mode = 2
 size_flags_vertical = 3
-size_flags_stretch_ratio = 3.56
+size_flags_stretch_ratio = 0.1
 
-[node name="ScrollContainer" type="ScrollContainer" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/UpPanel/VBoxContainer/Inspect1_L_Up"]
-custom_minimum_size = Vector2(50, 50)
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="VContainer1" type="VBoxContainer" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/UpPanel/VBoxContainer/Inspect1_L_Up/ScrollContainer"]
+[node name="Container1" type="HBoxContainer" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect1_L_Up/ScrollContainer/VBoxContainer"]
+clip_contents = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/separation = 5
 
-[node name="Button" type="Button" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/UpPanel/VBoxContainer/Inspect1_L_Up/ScrollContainer/VContainer1"]
+[node name="VSeparator2" type="VSeparator" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect1_L_Up/ScrollContainer/VBoxContainer/Container1"]
+clip_children = 1
 layout_mode = 2
-size_flags_vertical = 3
-text = "Registro de coliciones"
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.1
 
-[node name="Button2" type="Button" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/UpPanel/VBoxContainer/Inspect1_L_Up/ScrollContainer/VContainer1"]
+[node name="Button" type="Button" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect1_L_Up/ScrollContainer/VBoxContainer/Container1"]
+custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Registro de
+coliciones"
+
+[node name="Button2" type="Button" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect1_L_Up/ScrollContainer/VBoxContainer/Container1"]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+size_flags_horizontal = 3
 size_flags_vertical = 3
 text = "Debris"
 
-[node name="Button3" type="Button" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/UpPanel/VBoxContainer/Inspect1_L_Up/ScrollContainer/VContainer1"]
+[node name="Button3" type="Button" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect1_L_Up/ScrollContainer/VBoxContainer/Container1"]
+custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
+size_flags_horizontal = 3
 size_flags_vertical = 3
 text = "Satelites"
 
-[node name="Button4" type="Button" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/UpPanel/VBoxContainer/Inspect1_L_Up/ScrollContainer/VContainer1"]
+[node name="Button4" type="Button" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect1_L_Up/ScrollContainer/VBoxContainer/Container1"]
+custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
+size_flags_horizontal = 3
 size_flags_vertical = 3
 text = "online"
+
+[node name="Button5" type="Button" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect1_L_Up/ScrollContainer/VBoxContainer/Container1"]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Anotaciones"
+
+[node name="VSeparator" type="VSeparator" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect1_L_Up/ScrollContainer/VBoxContainer/Container1"]
+clip_children = 1
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.1
+
+[node name="HSeparator2" type="HSeparator" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect1_L_Up/ScrollContainer/VBoxContainer"]
+clip_children = 1
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.1
 
 [node name="Inspect2_L_Dawn" type="Panel" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer"]
 layout_mode = 2
 
-[node name="ScrollContainer" type="ScrollContainer" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect2_L_Dawn"]
-custom_minimum_size = Vector2(100, 100)
+[node name="HBoxContainer" type="HBoxContainer" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect2_L_Dawn"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="VSeparator2" type="VSeparator" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect2_L_Dawn/HBoxContainer"]
+clip_children = 1
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.02
+
+[node name="VContainer2" type="VBoxContainer" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect2_L_Dawn/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="HSeparator3" type="HSeparator" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect2_L_Dawn/HBoxContainer/VContainer2"]
+clip_children = 1
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.04
+
+[node name="buscador" type="Panel" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect2_L_Dawn/HBoxContainer/VContainer2"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.14
+theme_override_styles/panel = ExtResource("22_1f50t")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect2_L_Dawn/HBoxContainer/VContainer2/buscador"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -448,10 +519,93 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VContainer2" type="VBoxContainer" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect2_L_Dawn/ScrollContainer"]
+[node name="VSeparator2" type="VSeparator" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect2_L_Dawn/HBoxContainer/VContainer2/buscador/HBoxContainer"]
+clip_children = 1
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.02
+
+[node name="LineEdit" type="LineEdit" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect2_L_Dawn/HBoxContainer/VContainer2/buscador/HBoxContainer"]
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+theme_override_icons/clear = ExtResource("23_x6ju1")
+placeholder_text = "Nombre del objeto a buscar"
+alignment = 1
+clear_button_enabled = true
+right_icon = ExtResource("24_h267i")
+flat = true
+caret_blink = true
+
+[node name="VSeparator" type="VSeparator" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect2_L_Dawn/HBoxContainer/VContainer2/buscador/HBoxContainer"]
+clip_children = 1
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.02
+
+[node name="Container2" type="Panel" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect2_L_Dawn/HBoxContainer/VContainer2"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = ExtResource("22_1f50t")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect2_L_Dawn/HBoxContainer/VContainer2/Container2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HSeparator2" type="HSeparator" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect2_L_Dawn/HBoxContainer/VContainer2/Container2/VBoxContainer"]
+clip_children = 1
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.04
+
+[node name="ScrollContainer" type="ScrollContainer" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect2_L_Dawn/HBoxContainer/VContainer2/Container2/VBoxContainer"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_vertical = 3
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect2_L_Dawn/HBoxContainer/VContainer2/Container2/VBoxContainer/ScrollContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+
+[node name="ObjectHUDContainer" type="VBoxContainer" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect2_L_Dawn/HBoxContainer/VContainer2/Container2/VBoxContainer/ScrollContainer/VBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="DataCollicionTrack" type="VBoxContainer" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect2_L_Dawn/HBoxContainer/VContainer2/Container2/VBoxContainer/ScrollContainer/VBoxContainer2"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="OnlineInstance" type="VBoxContainer" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect2_L_Dawn/HBoxContainer/VContainer2/Container2/VBoxContainer/ScrollContainer/VBoxContainer2"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HSeparator" type="HSeparator" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect2_L_Dawn/HBoxContainer/VContainer2/Container2/VBoxContainer"]
+clip_children = 1
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.04
+
+[node name="HSeparator2" type="HSeparator" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect2_L_Dawn/HBoxContainer/VContainer2"]
+clip_children = 1
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.02
+
+[node name="VSeparator" type="VSeparator" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect2_L_Dawn/HBoxContainer"]
+clip_children = 1
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.02
 
 [node name="Inspect3_R" type="Panel" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal"]
 layout_mode = 2
@@ -465,12 +619,12 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VContainer3" type="VBoxContainer" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/Inspect3_R/ScrollContainer"]
+[node name="Container3" type="VBoxContainer" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/Inspect3_R/ScrollContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="CodeEdit" type="CodeEdit" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/Inspect3_R/ScrollContainer/VContainer3"]
+[node name="CodeEdit" type="CodeEdit" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/Inspect3_R/ScrollContainer/Container3"]
 layout_mode = 2
 size_flags_vertical = 3
 text = "Print(\"hola\")
@@ -495,7 +649,6 @@ gutters_draw_bookmarks = true
 gutters_draw_executing_lines = true
 gutters_draw_line_numbers = true
 gutters_draw_fold_gutter = true
-delimiter_strings = Array[String](["\" \"", "' '"])
 code_completion_enabled = true
 indent_automatic = true
 auto_brace_completion_enabled = true
@@ -526,6 +679,7 @@ scale = Vector2(1.1, 1.2)
 shape = SubResource("RectangleShape2D_tncre")
 
 [node name="HTTPRequest" type="HTTPRequest" parent="HUD"]
+use_threads = true
 
 [node name="Timer" type="Timer" parent="HUD"]
 wait_time = 1.5

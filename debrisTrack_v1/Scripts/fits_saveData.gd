@@ -136,8 +136,8 @@ func _on_extraer_info_pressed():
 	var AR_f_array : Array = [int(AR_horas_f.text), int(AR_minutos_f.text), float(AR_segundos_f.text)]
 	var D_i_array : Array = [int(D_Grados_i.text), int(D_Minutos_i.text), float(D_Segundos_i.text)]
 	var D_f_array : Array = [int(D_Grados_f.text), int(D_Minutos_f.text), float(D_Segundos_f.text)]
-	var tipo : String = selectorTipo.get_item_text(selector.get_selected_id())
-	var datosescritura : Array = [str(contador), nombreDebris,tipo ,masa, r_VectorDebris, r, AR_i_array, AR_f_array,
+	var tipo : String = selectorTipo.get_item_text(selectorTipo.get_selected_id())
+	var datosescritura : Array = [str(contador), nombreDebris ,tipo ,masa, r_VectorDebris, r, AR_i_array, AR_f_array,
 	D_i_array, D_f_array, V_angular, V_Tangencial, GregorianDate, JulianDate, TiempoUTC]
 	CSV._escribir(datosescritura)
 #endregion

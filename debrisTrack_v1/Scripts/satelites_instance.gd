@@ -10,3 +10,4 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if SateliteInstance != []:
 		print(SateliteInstance, "Datos recibidos por los satelites ")
+		

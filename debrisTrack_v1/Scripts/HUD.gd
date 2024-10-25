@@ -12,7 +12,7 @@ extends Control
 
 
 #llamado de nodos de inspeccion
-@onready var Inspect1 = $SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/UpPanel/VBoxContainer/Inspect1_L_Up
+@onready var Inspect1 = $SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect1_L_Up
 
 #variables de la top bar
 var DiaSemana : Array = ["Domingo","Lunes", "Martes", "Miercoles", "Jueves", "Viernes", "Sabado"]
@@ -38,7 +38,6 @@ func _ready() -> void:
 		menuVisiviliti = true
 		pass
 	menu.menu = menuVisiviliti
-	
 #mostrando las ociones disponibles
 	opsiones()
 
@@ -59,7 +58,7 @@ func _process(delta: float) -> void:
 		OK.disabled = true
 	else:
 		OK.disabled = false
-	
+
 func  opsiones():
 	for i in archivos.size():
 		var item = archivos[i]
@@ -108,5 +107,5 @@ func _on_internet_swhitch_toggled(toggled_on: bool) -> void:
 func _on_ok_pressed() -> void:
 	CSV.setting(Url, CSV.encavezado, selector.get_item_text(selector.get_selected_id()))
 	var lista : Array = CSV._leer()
-	InstanceEnviroment_Debris.DebrisInstance = lista
-	InstanceEnviroment_Satelites.SateliteInstance = lista
+	InstanceEnviroment_Debris.DebrisInstance = CSV.filtroPorTipo(lista)
+	InstanceEnviroment_Satelites.SateliteInstance = CSV.filtroPorTipo(lista, false)

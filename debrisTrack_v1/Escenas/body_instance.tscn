@@ -5,7 +5,7 @@
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_7lkvx"]
 
-[node name="BodyInstance" type="RigidBody3D"]
+[node name="PhysicsBodyInstance" type="RigidBody3D"]
 linear_velocity = Vector3(-0.555, 0, 0.54)
 script = ExtResource("1_8w3oq")
 

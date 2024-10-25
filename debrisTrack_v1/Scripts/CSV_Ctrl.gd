@@ -17,7 +17,7 @@ func _escribir(Datos: Array = []):
 	var file = FileAccess.open(doc, FileAccess.WRITE)
 	if documento.size() == 0:
 		file.store_csv_line(titulos, ";")
-		print(documento.size(), " tama;o del doc")
+		print(documento.size(), " tamaño del doc")
 	else:
 		for i in documento.size():
 			var datos : Array = documento[i]
@@ -60,7 +60,7 @@ func _leer():
 	for i in contenido:
 		i = i.split(";")
 		i = Array(i)
-		i.erase("")
+		#i.erase("")  # esto borraba el ultimo elemento basio del array
 		datos.append(i)
 	file.close()
 	return datos
@@ -72,7 +72,12 @@ func _borrar(valor) -> void:
 	datos.erase(borrar[valor])
 	_Re_escribir(datos)
 
-func filtroPorTipo(lista: Array, Tipo:String = "debris") -> Array:
+func filtroPorTipo(lista: Array, debri:bool = true) -> Array:
+	var Tipo : String
+	if debri:
+		Tipo = "debris"
+	else:
+		Tipo = "satelite"
 	var ResultadoFiltrado : Array
 	for i in lista.size():
 		lista[i]
@@ -82,3 +87,7 @@ func filtroPorTipo(lista: Array, Tipo:String = "debris") -> Array:
 					ResultadoFiltrado.append_array(lista[i])
 					
 	return ResultadoFiltrado
+
+func  FormatoDeVariables(Lista: Array):
+	
+	pass
