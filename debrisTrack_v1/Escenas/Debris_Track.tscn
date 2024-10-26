@@ -147,6 +147,7 @@ script = ExtResource("1_12dwo")
 [node name="Camera3D" type="Camera3D" parent="Camera_Control"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.53297)
 current = true
+far = 300.0
 
 [node name="InstanceEnviroment" type="Node3D" parent="."]
 

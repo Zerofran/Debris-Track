@@ -4,10 +4,10 @@ extends RigidBody3D
 @export var Debri = true
 @export var CuerpoMenor : bool = false
 
-var ID #identificardor del debris
+var ID = 1 #identificardor del debris
 var Masa = 20
 var VelocidadLineal = Vector3.ZERO
-var Tipo
+var Tipo = ""
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -17,16 +17,11 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
-	
-	var forceGravity = Math.GravityNewton(Masa, 100000, global_position, Vector3.ZERO)
-	
+	var forceGravity = Math.GravityNewton(Masa, Math.tierraMasa, global_position, Vector3.ZERO)
 	self.constant_force = forceGravity * 10e5
-	
-	print(constant_force)
-	
 
 
-#funcion que sirve para opteener datos dese otro script en otra escena
+#funcion que sirve para opteener datos desde otro script en otra escena
 func GET_DATA()-> Dictionary:
 	var DataObject : Dictionary = {
 		"nombre" : nombre,
