@@ -16,6 +16,7 @@ extends Control
 
 #variables de la top bar
 var DiaSemana : Array = ["Domingo","Lunes", "Martes", "Miercoles", "Jueves", "Viernes", "Sabado"]
+var AmPm : String
 var menuVisiviliti : bool = true
 var internetConeccion: bool = false
 
@@ -42,10 +43,19 @@ func _ready() -> void:
 	opsiones()
 
 func _process(delta: float) -> void:
-	#decir la fecha actual
-	var DictionariDate = Time.get_date_dict_from_system()
+#region Fecha y Hora
+
+	var DictionariDate = Time.get_date_dict_from_system() 
+	var hora = Time.get_datetime_dict_from_system()
+	if (hora["hour"] - 12) < 0:
+		AmPm = " am"
+	else:
+		AmPm = " pm"
+		
 	Date.text =  DiaSemana[DictionariDate["weekday"]] + " " + str(DictionariDate["day"]) + "/" + str(DictionariDate["month"]) + "/" + str(DictionariDate["year"])
-	Date.text = Date.text + " Fecha actual" 
+	Date.text = Date.text + " " + str(abs(hora["hour"] - 12)) + ":" + str(hora["minute"]) + ":" + str(hora["second"]) + AmPm
+	
+#endregion
 	#mostrar u ocultar el menu
 	if Input.is_action_just_pressed("Menu"):
 		SistemDebrisMenuVisible()

@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="LGU_Proyecto_monografia"
+config/name="Debris Track"
 config/description="Este es un proyecto que se usa para rastrear debris(escombros) a partir de simples fotos astronomicas tomadas por NEOssat"
 config/tags=PackedStringArray("4.3", "debris", "fisica", "matematicas", "progresando")
 run/main_scene="res://debrisTrack_v1/Escenas/Main.tscn"

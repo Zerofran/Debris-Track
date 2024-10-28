@@ -20,7 +20,7 @@ func _process(delta):
 	Admosfera.get_active_material(0).set_shader_parameter("Objeto", sol.global_position)
 	
 #-----controla la rotacion de la tierra-----#
-	tierra.rotation.y = second_to_rad(UTC_TIME_s)
+	tierra.rotation.y = -second_to_rad(UTC_TIME_s)
 
 
 func second_to_rad(Segundos:float) -> float:

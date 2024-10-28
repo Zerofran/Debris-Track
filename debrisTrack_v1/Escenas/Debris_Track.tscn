@@ -1,4 +1,4 @@
-[gd_scene load_steps=38 format=3 uid="uid://dli2o3acq5o5p"]
+[gd_scene load_steps=40 format=3 uid="uid://dli2o3acq5o5p"]
 
 [ext_resource type="Shader" uid="uid://dqrpjlvfh7kvx" path="res://debrisTrack_v1/Shader/NightAndDayTest2.tres" id="1_6k41k"]
 [ext_resource type="Script" path="res://debrisTrack_v1/Scripts/CamaraControl.gd" id="1_12dwo"]
@@ -17,8 +17,10 @@
 [ext_resource type="Script" path="res://debrisTrack_v1/Scripts/debris_instance.gd" id="12_ocn5r"]
 [ext_resource type="Texture2D" uid="uid://dyrtcg4euvpiq" path="res://debrisTrack_v1/HUD/HUD Icon/fastForward.png" id="13_41w1v"]
 [ext_resource type="Texture2D" uid="uid://bq33hyraicw6p" path="res://debrisTrack_v1/HUD/HUD Icon/forward.png" id="13_xgt6s"]
+[ext_resource type="PackedScene" uid="uid://bpumndrdcoxhd" path="res://debrisTrack_v1/Escenas/body_instance.tscn" id="14_ot2k6"]
 [ext_resource type="Script" path="res://debrisTrack_v1/Scripts/satelites_instance.gd" id="14_r8o6k"]
 [ext_resource type="Texture2D" uid="uid://c7q7qnp8uyw8" path="res://debrisTrack_v1/HUD/HUD Icon/import.png" id="15_3hcyw"]
+[ext_resource type="Texture2D" uid="uid://cmpn0oyf4n1hw" path="res://debrisTrack_v1/HUD/GrapicsIcon/icon_exclamationSmall.png" id="15_7d0so"]
 [ext_resource type="Texture2D" uid="uid://ccqwuuhf35bes" path="res://debrisTrack_v1/HUD/HUD Icon/signal3.png" id="16_0gtvd"]
 [ext_resource type="Texture2D" uid="uid://brpg8hvrom4ok" path="res://debrisTrack_v1/HUD/HUD Icon/home.png" id="17_0uhjv"]
 [ext_resource type="StyleBox" uid="uid://cuf5xh4ao0e5q" path="res://debrisTrack_v1/Panel Theme/PanelTheme1.tres" id="22_1f50t"]
@@ -153,6 +155,13 @@ far = 300.0
 
 [node name="DebrisInstance" type="Node3D" parent="InstanceEnviroment"]
 script = ExtResource("12_ocn5r")
+
+[node name="PhysicsBodyInstance" parent="InstanceEnviroment/DebrisInstance" instance=ExtResource("14_ot2k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 10)
+
+[node name="marca" type="Sprite3D" parent="InstanceEnviroment/DebrisInstance/PhysicsBodyInstance"]
+billboard = 1
+texture = ExtResource("15_7d0so")
 
 [node name="SatelitesInstance" type="Node3D" parent="InstanceEnviroment"]
 script = ExtResource("14_r8o6k")

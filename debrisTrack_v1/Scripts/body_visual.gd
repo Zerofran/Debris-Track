@@ -1,8 +1,9 @@
 extends Node3D
 
+#region Variables
 @export_category("variables que definen cualidades")
 #------variables que definen cualidades------#
-@export_enum("Meteorito", "Fragmento", "Estacion") var Object_Type : int
+@export_enum("Meteoroide", "Fragmento", "Satelite") var Object_Type : int
 @export var Grande : bool = false
 @export var IconColor : Color = Color("White")
 
@@ -13,18 +14,37 @@ extends Node3D
 @export_category("variables que muestran el aspecto")
 #------variables que muestran el aspecto------#
 @export var DebrisRockIcon : Array[Texture]
-@export var SteliteRockIcon : Array[Texture]
-@export var StationSpace : CompressedTexture2D
+@export var FragmentIcon : Array[Texture]
+@export var SateliteIcon : Array[Texture]
 @export var Desconosido : CompressedTexture2D
 
 #------variables Internas------#
 
+#------llamado a nodos------#
+@onready var Icon : Sprite3D = $Sprite3D
 
-# Called when the node enters the scene tree for the first time.
+#endregion
+
+
 func _ready() -> void:
-	pass # Replace with function body.
+#region Definir el icono a mostra
+#------Esto definira que tip de objeto sera representado en el icono------#
+	if Object_Type == 1: # esto quiere decir que es un meteoroide
+		Icon.texture = DebrisRockIcon[1]
+		if Grande: # si el meteoroide es grande
+			Icon.texture = DebrisRockIcon[0]
+	elif Object_Type == 2: # esto quiere decir que es un pedaso de metal
+		Icon.texture = FragmentIcon[1]
+		if Grande: # si es un fragmento grande
+			Icon.texture = FragmentIcon[0]
+	elif Object_Type == 3: # Esto define si es un satelite
+		Icon.texture = SateliteIcon[1]
+		if Grande: #en caso de que sea una estaccion esapacial
+			Icon.texture = SateliteIcon[0]
+
+#endregion
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
+
 func _process(delta: float) -> void:
 	pass
