@@ -9,7 +9,6 @@ radius = 1.0
 radius = 50.0
 
 [node name="PhysicsBodyInstance" type="RigidBody3D"]
-linear_velocity = Vector3(-0.555, 0, 0.54)
 linear_damp_mode = 1
 script = ExtResource("1_8w3oq")
 

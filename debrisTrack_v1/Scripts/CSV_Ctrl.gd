@@ -80,7 +80,6 @@ func filtroPorTipo(lista: Array, debri:bool = true) -> Array:
 		Tipo = "satelite"
 	var ResultadoFiltrado : Array
 	for i in lista.size():
-		lista[i]
 		if i != 0:
 			for a in lista[i].size():
 				if lista[i][a] == Tipo:
@@ -89,5 +88,4 @@ func filtroPorTipo(lista: Array, debri:bool = true) -> Array:
 	return ResultadoFiltrado
 
 func  FormatoDeVariables(Lista: Array):
-	
 	pass
