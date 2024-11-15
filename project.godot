@@ -29,6 +29,10 @@ CSV="*res://debrisTrack_v1/Scripts/CSV_Ctrl.gd"
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[editor]
+
+movie_writer/movie_file="D:/proyectos Godot/Exportacione/captura.avi"
+
 [gui]
 
 theme/custom_font="res://debrisTrack_v1/Font/Berlin Sans FB Demi Bold.ttf"
@@ -82,7 +86,7 @@ common/physics_jitter_fix=0.6
 3d/default_angular_damp=0.0
 3d/sleep_threshold_linear=0.0
 3d/sleep_threshold_angular=0.0
-3d/solver/solver_iterations=30
+3d/solver/solver_iterations=120
 common/physics_interpolation=true
 jolt_3d/solver/velocity_iterations=20
 jolt_3d/solver/position_iterations=6

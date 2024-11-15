@@ -56,8 +56,8 @@ func _physics_process(delta: float) -> void:
 	print(inertia)
 	if Alert:
 		Instance.IconColor = Color("red")
-	var forceGravity = Math.GravityNewton(Masa, Math.tierraMasa, position, Vector3.ZERO,)
-	apply_central_force(forceGravity)
+	var forceGravity = Math.GravityNewton(Masa, Math.tierraMasa, global_position, Vector3.ZERO,)
+	constant_force = forceGravity
 	#print(forceGravity, " fuerza que ejerce la tierra")
 	
 	# control de la instancia visual
