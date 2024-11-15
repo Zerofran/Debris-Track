@@ -52,12 +52,13 @@ func _physics_process(delta: float) -> void:
 	angular_damp = 0.0 # Desactiva la amortiguación angular
 	gravity_scale = 0.0 # Desactiva la gravedad global para pruebas
 
-	print(linear_velocity.length(), " VelocidadLineal despues")
-	print(inertia)
+	#print(linear_velocity.length(), " VelocidadLineal despues")
+	
 	if Alert:
 		Instance.IconColor = Color("red")
-	var forceGravity = Math.GravityNewton(Masa, Math.tierraMasa, global_position, Vector3.ZERO,)
+	var forceGravity = Math.GravityNewton(Masa, Math.tierraMasa, position, Vector3.ZERO,)
 	constant_force = forceGravity
+	
 	#print(forceGravity, " fuerza que ejerce la tierra")
 	
 	# control de la instancia visual

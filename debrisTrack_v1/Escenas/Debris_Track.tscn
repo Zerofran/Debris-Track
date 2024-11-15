@@ -191,7 +191,6 @@ mouse_filter = 2
 script = ExtResource("11_px043")
 
 [node name="TopBar" type="Control" parent="HUD"]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -362,6 +361,7 @@ size_flags_stretch_ratio = 0.15
 mouse_filter = 1
 
 [node name="SystemDebrisMenu" type="Control" parent="HUD"]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -749,8 +749,11 @@ use_threads = true
 wait_time = 2.0
 autostart = true
 
+[node name="fastTime" type="Timer" parent="HUD"]
+
 [connection signal="pressed" from="HUD/TopBar/VBoxContainer/TopContainer/BarraSuperior/VBoxContainer/HBoxContainer/LoadData/OK" to="HUD" method="_on_ok_pressed"]
 [connection signal="pressed" from="HUD/TopBar/VBoxContainer/DawnContainer/Volver" to="HUD" method="_on_volver_pressed"]
+[connection signal="toggled" from="HUD/TopBar/VBoxContainer/DawnContainer/FastTime2" to="HUD" method="_on_fast_time_2_toggled"]
 [connection signal="pressed" from="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect1_L_Up/ScrollContainer/VBoxContainer/Container1/RegistroColiciones" to="HUD/SystemDebrisMenu" method="_on_registro_coliciones_pressed"]
 [connection signal="pressed" from="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect1_L_Up/ScrollContainer/VBoxContainer/Container1/Objeto" to="HUD/SystemDebrisMenu" method="_on_objeto_pressed"]
 [connection signal="pressed" from="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect1_L_Up/ScrollContainer/VBoxContainer/Container1/Online" to="HUD/SystemDebrisMenu" method="_on_online_pressed"]
@@ -763,3 +766,4 @@ autostart = true
 [connection signal="mouse_exited" from="HUD/CollisionCentered/Area2D" to="Camera_Control" method="_on_area_2d_mouse_exited"]
 [connection signal="request_completed" from="HUD/HTTPRequest" to="HUD/SystemDebrisMenu" method="_on_http_request_request_completed"]
 [connection signal="timeout" from="HUD/TimerWhereTheIss" to="HUD/SystemDebrisMenu" method="_on_timer_where_the_iss_timeout"]
+[connection signal="timeout" from="HUD/fastTime" to="HUD" method="_on_fast_time_timeout"]
