@@ -1,4 +1,4 @@
-[gd_scene load_steps=42 format=3 uid="uid://dli2o3acq5o5p"]
+[gd_scene load_steps=43 format=3 uid="uid://dli2o3acq5o5p"]
 
 [ext_resource type="Shader" uid="uid://dqrpjlvfh7kvx" path="res://debrisTrack_v1/Shader/NightAndDayTest2.tres" id="1_6k41k"]
 [ext_resource type="Script" path="res://debrisTrack_v1/Scripts/CamaraControl.gd" id="1_12dwo"]
@@ -81,7 +81,10 @@ material = SubResource("ShaderMaterial_1dqo3")
 radius = 0.9
 height = 1.75
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8bh0q"]
+
 [sub_resource type="SphereMesh" id="SphereMesh_o4ulh"]
+material = SubResource("StandardMaterial3D_8bh0q")
 radius = 0.9
 height = 1.8
 
@@ -156,6 +159,12 @@ transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, 0, 0, 0)
 mesh = SubResource("SphereMesh_o4ulh")
 skeleton = NodePath("../../../..")
 surface_material_override/0 = SubResource("ShaderMaterial_x4gti")
+
+[node name="Hologram" type="MeshInstance3D" parent="Globo terraqueo/Space/Tierra"]
+transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, 0, 0, 0)
+visible = false
+mesh = SubResource("SphereMesh_o4ulh")
+skeleton = NodePath("../../../..")
 
 [node name="Camera_Control" type="Node3D" parent="."]
 transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, 0, 0, 0)

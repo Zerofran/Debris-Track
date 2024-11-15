@@ -34,13 +34,13 @@ var instance
 func _ready() -> void:
 	var bodyVisual = preload("res://debrisTrack_v1/Escenas/body_instance.tscn")
 	instance = bodyVisual.instantiate()
-	instance.position = Math.Lat_lon_convert_to_cartesian(0, 10, 20)
+	instance.position = Math.Lat_lon_convert_to_cartesian(0, 0, 1)
 	DebrisInstance.add_child(instance)
 	
 	AnimSignal.texture.current_frame = 0
 
 func _process(delta: float) -> void:
-	instance.position = Math.Lat_lon_convert_to_cartesian(0, -20, 20)
+	instance.position = Math.Lat_lon_convert_to_cartesian(0, 0, 1)
 	#bloqueando el deslizador horizontal
 	hsplit.split_offset = clamp(hsplit.split_offset, 180, 800)
 	
