@@ -85,7 +85,14 @@ func DebrisAngularVelocity_magnitud(Dec_i: float, Dec_f: float, AR_i: float, AR_
 func TangencialVelocity(AgularV: float, r_vector: Vector3):
 	var V: Vector3 = AgularV * r_vector
 	return V
-	
+
+func velocity_cal(magnitude, rf, ri, km_h = false)-> Vector3:
+	if km_h:
+		magnitude = (magnitude * 1000)/3600
+	var vector : Vector3 = rf - ri
+	var UnityVector = vector.normalized()
+	var test : Vector3 = UnityVector * magnitude
+	return (UnityVector * magnitude)
 #endregion
 
 

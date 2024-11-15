@@ -56,7 +56,7 @@ func _process(delta: float) -> void:
 		AmPm = " Am"
 		
 	Date.text =  DiaSemana[DictionariDate["weekday"]] + " " + str(DictionariDate["day"]) + "/" + str(DictionariDate["month"]) + "/" + str(DictionariDate["year"])
-	Date.text = Date.text + " " + str(HoraConvert) + ":" + str(hora["minute"]) + ":" + str(hora["second"]) + AmPm
+	Date.text = Date.text + " " + str(hora["hour"]) + ":" + str(hora["minute"]) + ":" + str(hora["second"]) + AmPm
 	
 #endregion
 	#mostrar u ocultar el menu

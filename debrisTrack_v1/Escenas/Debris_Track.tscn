@@ -599,6 +599,7 @@ size_flags_vertical = 3
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+theme_override_constants/separation = 12
 
 [node name="Label" type="Label" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect2_L_Dawn/HBoxContainer/VContainer2/Container2/VBoxContainer/ScrollContainer/HBoxContainer/VBoxContainer2/ObjectHUDContainer"]
 layout_mode = 2
@@ -745,7 +746,7 @@ shape = SubResource("RectangleShape2D_tncre")
 use_threads = true
 
 [node name="TimerWhereTheIss" type="Timer" parent="HUD"]
-wait_time = 3.0
+wait_time = 2.0
 autostart = true
 
 [connection signal="pressed" from="HUD/TopBar/VBoxContainer/TopContainer/BarraSuperior/VBoxContainer/HBoxContainer/LoadData/OK" to="HUD" method="_on_ok_pressed"]
