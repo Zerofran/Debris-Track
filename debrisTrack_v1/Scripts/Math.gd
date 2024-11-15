@@ -2,9 +2,9 @@ extends Node
 #-----------------------------Declarar variables-------------------------
 #Todas la unidades de medida estan en  el SI
 const  G = 6.67e-11
-const tierraMasa = 5.99e24
-var  originalTimeScale: float = 1.0
-const spaceScale: float = 1.0/1000.0
+const tierraMasa = 5.972e24 #en kilogramos
+const earth_radius = 6371000.0  # Radio de la Tierra en metros
+const IssMass = 419725 #en kilogramos
 
 #-------------funciones propias del motor pertenecientes a la clase node---------------
 func _ready():
@@ -24,7 +24,7 @@ func GravityNewton(mass_1: float, mass_2: float, pos_i: Vector3, pos_f: Vector3,
 		var V_absoluto_cubo = pow(V_absoluto, 3)
 		var masas = mass_1 * mass_2 
 		var parte1 = ( masas/V_absoluto_cubo)
-		var F = r.normalized() * parte1 * G
+		var F = r * parte1 * G
 		return F * Escala
 	
 #region Transformacione
@@ -53,13 +53,14 @@ func CoordenadasHorarias_A_Cartecianas(AR:float, D:float, r:float):
 	
 # Convertir de coordenadas geográficas (lat, lon, alt) a coordenadas cartesianas 3D
 func Lat_lon_convert_to_cartesian(lat: float, lon: float, alt: float) -> Vector3:
-	var earth_radius = 6371000.0  # Radio de la Tierra en metros
 	# Convertir latitud y longitud de grados a radianes
-	lat = deg_to_rad(lat)
+	#lon = lon * -1
+	lat = deg_to_rad(lat) 
 	lon = deg_to_rad(lon)
 	# Calcular las coordenadas cartesianas
 	var x = (earth_radius + alt) * cos(lat) * cos(lon)
-	var z = (earth_radius + alt) * cos(lat) * sin(lon)  # En 3D, z toma el rol de longitud
+#aqui se multiplica por -1 para que coisida con la conveniencia de signos de los sitemas geograficos anguares
+	var z = (earth_radius + alt) * cos(lat) * sin(lon)  * -1 # En 3D, z toma el rol de longitud
 	var y = (earth_radius + alt) * sin(lat)  # Altitud se asocia al eje Y en Godot
 
 	return Vector3(x, y, z)
@@ -87,38 +88,6 @@ func TangencialVelocity(AgularV: float, r_vector: Vector3):
 	
 #endregion
 
-#region estas funciones son solo de pruebas para poder tranformar fechas
-func is_leap_year(year: int):
-	return (year % 4 == 0 and year % 100 != 0) or (year % 400 == 0)
-
-func gregorian_to_julianPrueba(day: int, month: int, year: int):
-	var a = (14.0 - month) / 12.0
-	var y = year + 4800 - a
-	var m = month + 12 * a - 3
-	var julian_day = day + ((153 * m + 2) / 5) + (365 * y) + (y / 4) - (y / 100) + (y / 400) - 32045
-	return julian_day
-
-func julian_to_gregorianPrueba(julian_day: float):
-
-	var a = julian_day + 32044
-	var b = (4 * a + 3) / 146097.0
-	var c = a - (146097 * b / 4)
-	var d = (4 * c + 3) / 1461
-	var e = c - (1461 * d / 4)
-	var m = (5 * e + 2) / 153
-	var day = e - (153 * m + 2) / 5 + 1
-	var month = m + 3 - 12 * (m / 10)
-	var year = 100 * b + d - 4800 + (m / 10)
-
-	if month > 2:
-		if is_leap_year(year):
-			day -= 1
-		else:
-			day -= 2
-
-	return [day, month, year]
-
-#endregion
 
 #region esta parte controla la conversion entre fechas
 func gregoriano_a_juliano(dia: int, mes: int, año: int, hora: int, minutos: int, segundos: float) -> float:
@@ -191,16 +160,3 @@ func juliano_a_gregoriano(dia_juliano: float) -> Dictionary:
 
 #---------------------------------------------------------------------------------------------------
 #endregion
-
-
-"""------definir una funciones que pueden cambiar la velocidad de simulacion-------"""
-func setSimulationSpeed(_speed: float) -> void:
-	Engine.time_scale = _speed
-	get_physics_process_delta_time()
-	#print("la escala de tiempo se a seteado")
-
-#restaurar el time_scale original
-func resetSimulationSpeed() -> void:
-	Engine.time_scale = originalTimeScale
-	get_physics_process_delta_time()
-	#print("la escala de tiempo se a reseteado")

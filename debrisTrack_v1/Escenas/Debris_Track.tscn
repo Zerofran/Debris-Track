@@ -1,9 +1,8 @@
-[gd_scene load_steps=40 format=3 uid="uid://dli2o3acq5o5p"]
+[gd_scene load_steps=42 format=3 uid="uid://dli2o3acq5o5p"]
 
 [ext_resource type="Shader" uid="uid://dqrpjlvfh7kvx" path="res://debrisTrack_v1/Shader/NightAndDayTest2.tres" id="1_6k41k"]
 [ext_resource type="Script" path="res://debrisTrack_v1/Scripts/CamaraControl.gd" id="1_12dwo"]
 [ext_resource type="Script" path="res://debrisTrack_v1/Scripts/GloboTerraqueo.gd" id="1_hsqrm"]
-[ext_resource type="Script" path="res://debrisTrack_v1/Scripts/debris_track.gd" id="1_r576q"]
 [ext_resource type="Texture2D" uid="uid://bhf2360tpi0c5" path="res://debrisTrack_v1/IMG_Texture/8k_stars_milky_way.jpg" id="1_ro5hb"]
 [ext_resource type="Texture2D" uid="uid://cruuwqxueul0m" path="res://debrisTrack_v1/IMG_Texture/2k_earth_daymap.png" id="1_y5bwc"]
 [ext_resource type="Texture2D" uid="uid://cawvi3pf3raux" path="res://debrisTrack_v1/IMG_Texture/sol.jpg" id="2_gix7c"]
@@ -17,15 +16,16 @@
 [ext_resource type="Script" path="res://debrisTrack_v1/Scripts/debris_instance.gd" id="12_ocn5r"]
 [ext_resource type="Texture2D" uid="uid://dyrtcg4euvpiq" path="res://debrisTrack_v1/HUD/HUD Icon/fastForward.png" id="13_41w1v"]
 [ext_resource type="Texture2D" uid="uid://bq33hyraicw6p" path="res://debrisTrack_v1/HUD/HUD Icon/forward.png" id="13_xgt6s"]
-[ext_resource type="PackedScene" uid="uid://bpumndrdcoxhd" path="res://debrisTrack_v1/Escenas/body_instance.tscn" id="14_ot2k6"]
-[ext_resource type="Script" path="res://debrisTrack_v1/Scripts/satelites_instance.gd" id="14_r8o6k"]
 [ext_resource type="Texture2D" uid="uid://c7q7qnp8uyw8" path="res://debrisTrack_v1/HUD/HUD Icon/import.png" id="15_3hcyw"]
-[ext_resource type="Texture2D" uid="uid://cmpn0oyf4n1hw" path="res://debrisTrack_v1/HUD/GrapicsIcon/icon_exclamationSmall.png" id="15_7d0so"]
 [ext_resource type="Texture2D" uid="uid://ccqwuuhf35bes" path="res://debrisTrack_v1/HUD/HUD Icon/signal3.png" id="16_0gtvd"]
 [ext_resource type="Texture2D" uid="uid://brpg8hvrom4ok" path="res://debrisTrack_v1/HUD/HUD Icon/home.png" id="17_0uhjv"]
 [ext_resource type="StyleBox" uid="uid://cuf5xh4ao0e5q" path="res://debrisTrack_v1/Panel Theme/PanelTheme1.tres" id="22_1f50t"]
 [ext_resource type="Texture2D" uid="uid://u2t4d6cfbj4t" path="res://debrisTrack_v1/HUD/HUD Icon/cross.png" id="23_x6ju1"]
+[ext_resource type="Script" path="res://debrisTrack_v1/Scripts/system_debris_menu.gd" id="24_3y8c2"]
 [ext_resource type="Texture2D" uid="uid://cmuta3wwf88ct" path="res://debrisTrack_v1/HUD/HUD Icon/zoom.png" id="24_h267i"]
+[ext_resource type="Texture2D" uid="uid://clxr5xy6nihqw" path="res://debrisTrack_v1/HUD/HUD Icon/signal1.png" id="24_lxhao"]
+[ext_resource type="Texture2D" uid="uid://dv8xn4e2vrvf5" path="res://debrisTrack_v1/HUD/HUD Icon/signal2.png" id="25_egwc3"]
+[ext_resource type="Texture2D" uid="uid://rpvlbbk8djxl" path="res://debrisTrack_v1/HUD/GrapicsIcon/station_C.png" id="27_ntme6"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_30amf"]
 radius = 10.0
@@ -36,6 +36,15 @@ albedo_texture = ExtResource("2_gix7c")
 emission_enabled = true
 emission_energy_multiplier = 14.0
 emission_texture = ExtResource("2_gix7c")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cls16"]
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 0.5
+
+[sub_resource type="TextMesh" id="TextMesh_70xfv"]
+material = SubResource("StandardMaterial3D_cls16")
+text = "Zenit"
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_mcp7r"]
 panorama = ExtResource("1_ro5hb")
@@ -60,7 +69,7 @@ render_priority = 0
 shader = ExtResource("1_6k41k")
 shader_parameter/Offset = -0.216
 shader_parameter/Fade = 0.447
-shader_parameter/Objeto = Vector3(0, 0, -1)
+shader_parameter/Objeto = Vector3(1, 0, 0)
 shader_parameter/Intencidad_Emision = 4
 shader_parameter/Dia = ExtResource("1_y5bwc")
 shader_parameter/Noche = ExtResource("4_nurqg")
@@ -69,19 +78,19 @@ shader_parameter/Normal = ExtResource("6_ug575")
 
 [sub_resource type="SphereMesh" id="SphereMesh_rroi6"]
 material = SubResource("ShaderMaterial_1dqo3")
-radius = 1.0
-height = 1.95
+radius = 0.9
+height = 1.75
 
 [sub_resource type="SphereMesh" id="SphereMesh_o4ulh"]
-radius = 1.0
-height = 2.0
+radius = 0.9
+height = 1.8
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_x4gti"]
 render_priority = 0
 shader = ExtResource("2_m1ewe")
 shader_parameter/Offset = -0.308
 shader_parameter/Fade = 0.663
-shader_parameter/Objeto = Vector3(0, 0, -1)
+shader_parameter/Objeto = Vector3(1, 0, 0)
 shader_parameter/Admosfera_Central = Color(0, 0, 0, 1)
 shader_parameter/Admosfera_Borde = Color(0, 0.463151, 1, 1)
 shader_parameter/energy_emision = 10.0
@@ -95,22 +104,24 @@ unicode = 32
 [sub_resource type="Shortcut" id="Shortcut_em7ay"]
 events = [SubResource("InputEventKey_a8nik")]
 
-[sub_resource type="CodeHighlighter" id="CodeHighlighter_tacsh"]
-number_color = Color(1, 0, 0, 1)
-symbol_color = Color(0.107477, 0.741176, 0.50681, 1)
-function_color = Color(0.192157, 0, 1, 1)
-member_variable_color = Color(0, 1, 0, 1)
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_doxir"]
+frames = 3
+pause = true
+frame_0/texture = ExtResource("24_lxhao")
+frame_1/texture = ExtResource("25_egwc3")
+frame_1/duration = 1.0
+frame_2/texture = ExtResource("16_0gtvd")
+frame_2/duration = 1.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tncre"]
 size = Vector2(538, 362)
 
 [node name="Debris_Track" type="Node3D"]
-script = ExtResource("1_r576q")
 
 [node name="Entorno" type="Node" parent="."]
 
 [node name="Sol" type="DirectionalLight3D" parent="Entorno"]
-transform = Transform3D(-1, 0, 2.53518e-06, 0, 1, 0, -2.53518e-06, 0, -1, 0, 0, 0)
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0, 0)
 light_color = Color(1, 0.796078, 0.772549, 1)
 light_energy = 0.5
 shadow_enabled = true
@@ -118,10 +129,14 @@ shadow_enabled = true
 [node name="Sun_Position" type="Node3D" parent="Entorno/Sol"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Entorno/Sol"]
+[node name="SunMesh" type="MeshInstance3D" parent="Entorno/Sol"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 200)
 mesh = SubResource("SphereMesh_30amf")
 surface_material_override/0 = SubResource("StandardMaterial3D_h8kr5")
+
+[node name="Zenit" type="MeshInstance3D" parent="Entorno/Sol"]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 1)
+mesh = SubResource("TextMesh_70xfv")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="Entorno"]
 environment = SubResource("Environment_apkdq")
@@ -130,7 +145,7 @@ environment = SubResource("Environment_apkdq")
 script = ExtResource("1_hsqrm")
 
 [node name="Space" type="Node3D" parent="Globo terraqueo"]
-transform = Transform3D(1, 0, 0, 0, 0.91706, 0.398749, 0, -0.398749, 0.91706, 0, 0, 0)
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0, 0, 0)
 
 [node name="Tierra" type="MeshInstance3D" parent="Globo terraqueo/Space"]
 mesh = SubResource("SphereMesh_rroi6")
@@ -143,7 +158,7 @@ skeleton = NodePath("../../../..")
 surface_material_override/0 = SubResource("ShaderMaterial_x4gti")
 
 [node name="Camera_Control" type="Node3D" parent="."]
-transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0, 0)
+transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, 0, 0, 0)
 script = ExtResource("1_12dwo")
 
 [node name="Camera3D" type="Camera3D" parent="Camera_Control"]
@@ -156,18 +171,6 @@ far = 300.0
 [node name="DebrisInstance" type="Node3D" parent="InstanceEnviroment"]
 script = ExtResource("12_ocn5r")
 
-[node name="PhysicsBodyInstance" parent="InstanceEnviroment/DebrisInstance" instance=ExtResource("14_ot2k6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 10)
-
-[node name="marca" type="Sprite3D" parent="InstanceEnviroment/DebrisInstance/PhysicsBodyInstance"]
-billboard = 1
-texture = ExtResource("15_7d0so")
-
-[node name="SatelitesInstance" type="Node3D" parent="InstanceEnviroment"]
-script = ExtResource("14_r8o6k")
-
-[node name="NetworkInstance" type="Node3D" parent="InstanceEnviroment"]
-
 [node name="HUD" type="Control" parent="."]
 layout_mode = 3
 anchors_preset = 15
@@ -179,6 +182,7 @@ mouse_filter = 2
 script = ExtResource("11_px043")
 
 [node name="TopBar" type="Control" parent="HUD"]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -295,30 +299,6 @@ icon = ExtResource("15_3hcyw")
 autowrap_mode = 2
 expand_icon = true
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HUD/TopBar/VBoxContainer/TopContainer/BarraSuperior/VBoxContainer/HBoxContainer"]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_stretch_ratio = 0.01
-
-[node name="InternetSignal" type="TextureProgressBar" parent="HUD/TopBar/VBoxContainer/TopContainer/BarraSuperior/VBoxContainer/HBoxContainer/VBoxContainer"]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-fill_mode = 2
-nine_patch_stretch = true
-texture_under = ExtResource("16_0gtvd")
-texture_progress = ExtResource("16_0gtvd")
-tint_under = Color(0, 0, 0, 1)
-
-[node name="InternetSwhitch" type="CheckButton" parent="HUD/TopBar/VBoxContainer/TopContainer/BarraSuperior/VBoxContainer/HBoxContainer/VBoxContainer"]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-size_flags_stretch_ratio = 0.02
-focus_mode = 0
-text = "OF"
-alignment = 2
-
 [node name="VSeparator2" type="VSeparator" parent="HUD/TopBar/VBoxContainer/TopContainer/BarraSuperior/VBoxContainer/HBoxContainer"]
 clip_children = 1
 layout_mode = 2
@@ -380,6 +360,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+script = ExtResource("24_3y8c2")
 
 [node name="SplitContainer" type="SplitContainer" parent="HUD/SystemDebrisMenu"]
 layout_mode = 1
@@ -437,41 +418,50 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.1
 
-[node name="Button" type="Button" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect1_L_Up/ScrollContainer/VBoxContainer/Container1"]
+[node name="RegistroColiciones" type="Button" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect1_L_Up/ScrollContainer/VBoxContainer/Container1"]
 custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+focus_mode = 0
 text = "Registro de
 coliciones"
 
-[node name="Button2" type="Button" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect1_L_Up/ScrollContainer/VBoxContainer/Container1"]
+[node name="Objeto" type="Button" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect1_L_Up/ScrollContainer/VBoxContainer/Container1"]
 custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-text = "Debris"
+focus_mode = 0
+text = "Objeto"
 
-[node name="Button3" type="Button" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect1_L_Up/ScrollContainer/VBoxContainer/Container1"]
+[node name="Online" type="Button" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect1_L_Up/ScrollContainer/VBoxContainer/Container1"]
 custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-text = "Satelites"
+focus_mode = 0
+text = "Online"
 
-[node name="Button4" type="Button" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect1_L_Up/ScrollContainer/VBoxContainer/Container1"]
+[node name="Anotaciones" type="Button" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect1_L_Up/ScrollContainer/VBoxContainer/Container1"]
 custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-text = "online"
-
-[node name="Button5" type="Button" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect1_L_Up/ScrollContainer/VBoxContainer/Container1"]
-custom_minimum_size = Vector2(100, 50)
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
+focus_mode = 0
+toggle_mode = true
+button_pressed = true
 text = "Anotaciones"
+
+[node name="CMD" type="Button" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect1_L_Up/ScrollContainer/VBoxContainer/Container1"]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+focus_mode = 0
+toggle_mode = true
+button_pressed = true
+text = "CMD"
 
 [node name="VSeparator" type="VSeparator" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect1_L_Up/ScrollContainer/VBoxContainer/Container1"]
 clip_children = 1
@@ -543,6 +533,7 @@ theme_override_font_sizes/font_size = 24
 theme_override_icons/clear = ExtResource("23_x6ju1")
 placeholder_text = "Nombre del objeto a buscar"
 alignment = 1
+max_length = 15
 clear_button_enabled = true
 right_icon = ExtResource("24_h267i")
 flat = true
@@ -579,25 +570,86 @@ layout_mode = 2
 size_flags_vertical = 3
 metadata/_edit_use_anchors_ = true
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect2_L_Dawn/HBoxContainer/VContainer2/Container2/VBoxContainer/ScrollContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect2_L_Dawn/HBoxContainer/VContainer2/Container2/VBoxContainer/ScrollContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="ObjectHUDContainer" type="VBoxContainer" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect2_L_Dawn/HBoxContainer/VContainer2/Container2/VBoxContainer/ScrollContainer/VBoxContainer2"]
+[node name="VSeparator2" type="VSeparator" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect2_L_Dawn/HBoxContainer/VContainer2/Container2/VBoxContainer/ScrollContainer/HBoxContainer"]
+clip_children = 1
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect2_L_Dawn/HBoxContainer/VContainer2/Container2/VBoxContainer/ScrollContainer/HBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="DataCollicionTrack" type="VBoxContainer" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect2_L_Dawn/HBoxContainer/VContainer2/Container2/VBoxContainer/ScrollContainer/VBoxContainer2"]
+[node name="ObjectHUDContainer" type="VBoxContainer" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect2_L_Dawn/HBoxContainer/VContainer2/Container2/VBoxContainer/ScrollContainer/HBoxContainer/VBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect2_L_Dawn/HBoxContainer/VContainer2/Container2/VBoxContainer/ScrollContainer/HBoxContainer/VBoxContainer2/ObjectHUDContainer"]
+layout_mode = 2
+text = "Objetos en Simulacion"
+horizontal_alignment = 1
+
+[node name="DataCollicionTrack" type="VBoxContainer" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect2_L_Dawn/HBoxContainer/VContainer2/Container2/VBoxContainer/ScrollContainer/HBoxContainer/VBoxContainer2"]
 visible = false
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="OnlineInstance" type="VBoxContainer" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect2_L_Dawn/HBoxContainer/VContainer2/Container2/VBoxContainer/ScrollContainer/VBoxContainer2"]
+[node name="Label2" type="Label" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect2_L_Dawn/HBoxContainer/VContainer2/Container2/VBoxContainer/ScrollContainer/HBoxContainer/VBoxContainer2/DataCollicionTrack"]
+layout_mode = 2
+text = "Registro de coliciones"
+horizontal_alignment = 1
+
+[node name="ApiAcces" type="VBoxContainer" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect2_L_Dawn/HBoxContainer/VContainer2/Container2/VBoxContainer/ScrollContainer/HBoxContainer/VBoxContainer2"]
 visible = false
 layout_mode = 2
 size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect2_L_Dawn/HBoxContainer/VContainer2/Container2/VBoxContainer/ScrollContainer/HBoxContainer/VBoxContainer2/ApiAcces"]
+layout_mode = 2
+text = "Acceso a las Apis"
+horizontal_alignment = 1
+
+[node name="Network" type="HBoxContainer" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect2_L_Dawn/HBoxContainer/VContainer2/Container2/VBoxContainer/ScrollContainer/HBoxContainer/VBoxContainer2/ApiAcces"]
+layout_mode = 2
+size_flags_stretch_ratio = 0.1
+alignment = 2
+
+[node name="TiempoEspera" type="SpinBox" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect2_L_Dawn/HBoxContainer/VContainer2/Container2/VBoxContainer/ScrollContainer/HBoxContainer/VBoxContainer2/ApiAcces/Network"]
+layout_mode = 2
+max_value = 10.0
+value = 2.0
+alignment = 2
+prefix = "Tiempo de espera"
+
+[node name="Network" type="CheckButton" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect2_L_Dawn/HBoxContainer/VContainer2/Container2/VBoxContainer/ScrollContainer/HBoxContainer/VBoxContainer2/ApiAcces/Network"]
+layout_mode = 2
+focus_mode = 0
+text = "Network Off"
+
+[node name="Signal" type="TextureRect" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect2_L_Dawn/HBoxContainer/VContainer2/Container2/VBoxContainer/ScrollContainer/HBoxContainer/VBoxContainer2/ApiAcces/Network"]
+layout_mode = 2
+size_flags_stretch_ratio = 0.1
+texture = SubResource("AnimatedTexture_doxir")
+stretch_mode = 5
+
+[node name="IssInstance" type="Button" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect2_L_Dawn/HBoxContainer/VContainer2/Container2/VBoxContainer/ScrollContainer/HBoxContainer/VBoxContainer2/ApiAcces"]
+layout_mode = 2
+text = "ISS"
+icon = ExtResource("27_ntme6")
+expand_icon = true
+
+[node name="VSeparator" type="VSeparator" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect2_L_Dawn/HBoxContainer/VContainer2/Container2/VBoxContainer/ScrollContainer/HBoxContainer"]
+clip_children = 1
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="HSeparator" type="HSeparator" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect2_L_Dawn/HBoxContainer/VContainer2/Container2/VBoxContainer"]
 clip_children = 1
@@ -634,34 +686,26 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="CodeEdit" type="CodeEdit" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/Inspect3_R/ScrollContainer/Container3"]
+[node name="Anotaciones" type="TextEdit" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/Inspect3_R/ScrollContainer/Container3"]
 layout_mode = 2
 size_flags_vertical = 3
-text = "Print(\"hola\")
-	esto es un test de tabulador
-
-
-
-
-
-
-
-
-esto pareese funcionar  kjsskdjdk"
-editable = false
+placeholder_text = "Escribe anotaciones de tus descubrimientos aqui, se guardaran automaticamente"
+minimap_draw = true
 caret_blink = true
-caret_mid_grapheme = true
-syntax_highlighter = SubResource("CodeHighlighter_tacsh")
-draw_tabs = true
-line_folding = true
-gutters_draw_breakpoints_gutter = true
-gutters_draw_bookmarks = true
-gutters_draw_executing_lines = true
-gutters_draw_line_numbers = true
-gutters_draw_fold_gutter = true
-code_completion_enabled = true
-indent_automatic = true
-auto_brace_completion_enabled = true
+highlight_all_occurrences = true
+
+[node name="Coliciones" type="RichTextLabel" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/Inspect3_R/ScrollContainer/Container3"]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "[center] -----Registro de coliciones----- [/center]"
+
+[node name="Consola" type="RichTextLabel" parent="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/Inspect3_R/ScrollContainer/Container3"]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "[center]-----Consola-----[/center]"
+scroll_following = true
 
 [node name="CollisionCentered" type="Control" parent="HUD"]
 visible = false
@@ -691,12 +735,21 @@ shape = SubResource("RectangleShape2D_tncre")
 [node name="HTTPRequest" type="HTTPRequest" parent="HUD"]
 use_threads = true
 
-[node name="Timer" type="Timer" parent="HUD"]
-wait_time = 1.5
+[node name="TimerWhereTheIss" type="Timer" parent="HUD"]
+wait_time = 3.0
 autostart = true
 
 [connection signal="pressed" from="HUD/TopBar/VBoxContainer/TopContainer/BarraSuperior/VBoxContainer/HBoxContainer/LoadData/OK" to="HUD" method="_on_ok_pressed"]
-[connection signal="toggled" from="HUD/TopBar/VBoxContainer/TopContainer/BarraSuperior/VBoxContainer/HBoxContainer/VBoxContainer/InternetSwhitch" to="HUD" method="_on_internet_swhitch_toggled"]
+[connection signal="pressed" from="HUD/TopBar/VBoxContainer/DawnContainer/Volver" to="HUD" method="_on_volver_pressed"]
+[connection signal="pressed" from="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect1_L_Up/ScrollContainer/VBoxContainer/Container1/RegistroColiciones" to="HUD/SystemDebrisMenu" method="_on_registro_coliciones_pressed"]
+[connection signal="pressed" from="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect1_L_Up/ScrollContainer/VBoxContainer/Container1/Objeto" to="HUD/SystemDebrisMenu" method="_on_objeto_pressed"]
+[connection signal="pressed" from="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect1_L_Up/ScrollContainer/VBoxContainer/Container1/Online" to="HUD/SystemDebrisMenu" method="_on_online_pressed"]
+[connection signal="toggled" from="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect1_L_Up/ScrollContainer/VBoxContainer/Container1/Anotaciones" to="HUD/SystemDebrisMenu" method="_on_anotaciones_toggled"]
+[connection signal="toggled" from="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect1_L_Up/ScrollContainer/VBoxContainer/Container1/CMD" to="HUD/SystemDebrisMenu" method="_on_cmd_toggled"]
+[connection signal="text_changed" from="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect2_L_Dawn/HBoxContainer/VContainer2/buscador/HBoxContainer/LineEdit" to="HUD/SystemDebrisMenu" method="_on_line_edit_text_changed"]
+[connection signal="toggled" from="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect2_L_Dawn/HBoxContainer/VContainer2/Container2/VBoxContainer/ScrollContainer/HBoxContainer/VBoxContainer2/ApiAcces/Network/Network" to="HUD/SystemDebrisMenu" method="_on_network_toggled"]
+[connection signal="pressed" from="HUD/SystemDebrisMenu/SplitContainer/VSplitPrincipal/VSplitLeftContainer/Inspect2_L_Dawn/HBoxContainer/VContainer2/Container2/VBoxContainer/ScrollContainer/HBoxContainer/VBoxContainer2/ApiAcces/IssInstance" to="HUD/SystemDebrisMenu" method="_on_iss_instance_pressed"]
 [connection signal="mouse_entered" from="HUD/CollisionCentered/Area2D" to="Camera_Control" method="_on_area_2d_mouse_entered"]
 [connection signal="mouse_exited" from="HUD/CollisionCentered/Area2D" to="Camera_Control" method="_on_area_2d_mouse_exited"]
-[connection signal="timeout" from="HUD/Timer" to="HUD" method="_on_timer_timeout"]
+[connection signal="request_completed" from="HUD/HTTPRequest" to="HUD/SystemDebrisMenu" method="_on_http_request_request_completed"]
+[connection signal="timeout" from="HUD/TimerWhereTheIss" to="HUD/SystemDebrisMenu" method="_on_timer_where_the_iss_timeout"]
