@@ -1,9 +1,9 @@
 extends Control
 
-var Fits_data = load("res://debrisTrack_v1/fits_data.tscn")
-var CSV_Visualiser = load("res://debrisTrack_v1/csv_visualisador.tscn")
-var Simulasion = load("res://debrisTrack_v1/Debris_Track.tscn")
-var Problemas = load("res://debrisTrack_v1/problemas_del_programa.tscn")
+var Fits_data = load("res://debrisTrack_v1/Escenas/fits_data.tscn")
+var CSV_Visualiser = load("res://debrisTrack_v1/Escenas/csv_visualisador.tscn")
+var Simulasion = load("res://debrisTrack_v1/Escenas/Debris_Track.tscn")
+var Problemas = load("res://debrisTrack_v1/Escenas/problemas_del_programa.tscn")
 
 @onready var anim : Node = $AnimationPlayer
 @onready var transition : Node = $Trancition

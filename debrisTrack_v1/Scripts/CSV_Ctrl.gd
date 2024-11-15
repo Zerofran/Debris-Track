@@ -1,8 +1,9 @@
 extends Node
 
 var doc = "res://"
-var lectura
 var titulos = ["nombre", "edad"]
+const  encavezado : Array = ["Id", "Nombre", "Tipo", "masa", "posicion", "altura", "asce recta i", "asce recta f",
+"Declin i", "Declin f", "Vel angular", "Vel Tangencial", "Fecha", "Fecha Juliana", "Tiempo UTC"]
 
 # esta funcion setea los parametros con los que se van a trabajar asi que se debe ejecutar primero
 func  setting(Url:String, Titulos: Array, Name: String = "defaul.csv"):
@@ -16,10 +17,10 @@ func _escribir(Datos: Array = []):
 	var file = FileAccess.open(doc, FileAccess.WRITE)
 	if documento.size() == 0:
 		file.store_csv_line(titulos, ";")
-		print(documento.size(), " tama;o del doc")
+		print(documento.size(), " tamaño del doc")
 	else:
 		for i in documento.size():
-			var datos = documento[i]
+			var datos : Array = documento[i]
 			file.store_csv_line(datos, ";")
 
 	if Datos != []:
@@ -59,7 +60,7 @@ func _leer():
 	for i in contenido:
 		i = i.split(";")
 		i = Array(i)
-		i.erase("")
+		#i.erase("")  # esto borraba el ultimo elemento basio del array
 		datos.append(i)
 	file.close()
 	return datos
@@ -70,3 +71,21 @@ func _borrar(valor) -> void:
 	var borrar: Array = _leer()
 	datos.erase(borrar[valor])
 	_Re_escribir(datos)
+
+func filtroPorTipo(lista: Array, debri:bool = true) -> Array:
+	var Tipo : String
+	if debri:
+		Tipo = "debris"
+	else:
+		Tipo = "satelite"
+	var ResultadoFiltrado : Array
+	for i in lista.size():
+		if i != 0:
+			for a in lista[i].size():
+				if lista[i][a] == Tipo:
+					ResultadoFiltrado.append_array(lista[i])
+					
+	return ResultadoFiltrado
+
+func  FormatoDeVariables(Lista: Array):
+	pass

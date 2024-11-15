@@ -2,9 +2,9 @@ extends Node
 #-----------------------------Declarar variables-------------------------
 #Todas la unidades de medida estan en  el SI
 const  G = 6.67e-11
-const tierraMasa = 5.99e24
-var  originalTimeScale: float = 1.0
-const spaceScale: float = 1.0/1000.0
+const tierraMasa = 5.972e24 #en kilogramos
+const earth_radius = 6371000.0  # Radio de la Tierra en metros
+const IssMass = 419725 #en kilogramos
 
 #-------------funciones propias del motor pertenecientes a la clase node---------------
 func _ready():
@@ -18,25 +18,16 @@ func _ready():
 #-------------------------------Ecuaciones Fisicas y matematicas-----------------------------------
 
 #la fuerza que 2 ejerce en 1 o el cuerpo que llame la funcion
-func GravityNewton(mass_1: float, mass_2: float, pos_1: Vector3, pos_2: Vector3, F_aumento: int = 1, debris: bool = true):
-	if debris:
-		var r = pos_2 - pos_1
-		var V_absoluto = r.length()
-		var V_absoluto_cubo = pow(V_absoluto, 3)
-		var masas = mass_1 * tierraMasa 
-		var parte1 = ( masas/V_absoluto_cubo)
-		var F = r * parte1 * G * F_aumento
-		return F
-	else:
-		var r = pos_2 - pos_1
+func GravityNewton(mass_1: float, mass_2: float, pos_i: Vector3, pos_f: Vector3, Escala: int = 1) -> Vector3:
+		var r = pos_f - pos_i
 		var V_absoluto = r.length()
 		var V_absoluto_cubo = pow(V_absoluto, 3)
 		var masas = mass_1 * mass_2 
 		var parte1 = ( masas/V_absoluto_cubo)
-		var F = r * parte1 * G * F_aumento
-		return F
+		var F = r * parte1 * G
+		return F * Escala
 	
-#region Transformaciones de esfericas a 
+#region Transformacione
 #funciones de trasnformacion
 func A_Recta_A_grados(horas: int , minutos: int, segundos:float):
 	#----------Para la Ascencion recta---------------
@@ -60,6 +51,20 @@ func CoordenadasHorarias_A_Cartecianas(AR:float, D:float, r:float):
 	var Z = r * cos(D_rad) * sin(AR_rad)
 	return Vector3(X, Y, Z)
 	
+# Convertir de coordenadas geográficas (lat, lon, alt) a coordenadas cartesianas 3D
+func Lat_lon_convert_to_cartesian(lat: float, lon: float, alt: float) -> Vector3:
+	# Convertir latitud y longitud de grados a radianes
+	#lon = lon * -1
+	lat = deg_to_rad(lat) 
+	lon = deg_to_rad(lon)
+	# Calcular las coordenadas cartesianas
+	var x = (earth_radius + alt) * cos(lat) * cos(lon)
+#aqui se multiplica por -1 para que coisida con la conveniencia de signos de los sitemas geograficos anguares
+	var z = (earth_radius + alt) * cos(lat) * sin(lon)  * -1 # En 3D, z toma el rol de longitud
+	var y = (earth_radius + alt) * sin(lat)  # Altitud se asocia al eje Y en Godot
+
+	return Vector3(x, y, z)
+	
 #para los debris de los .fits
 func  DebrisMass(radio: float, V_angular:float):
 	var Mass = ((pow(V_angular, 2) * pow(radio, 3))/G) - tierraMasa
@@ -81,39 +86,6 @@ func TangencialVelocity(AgularV: float, r_vector: Vector3):
 	var V: Vector3 = AgularV * r_vector
 	return V
 	
-#endregion
-
-#region estas funciones son solo de pruebas para poder tranformar fechas
-func is_leap_year(year: int):
-	return (year % 4 == 0 and year % 100 != 0) or (year % 400 == 0)
-
-func gregorian_to_julianPrueba(day: int, month: int, year: int):
-	var a = (14.0 - month) / 12.0
-	var y = year + 4800 - a
-	var m = month + 12 * a - 3
-	var julian_day = day + ((153 * m + 2) / 5) + (365 * y) + (y / 4) - (y / 100) + (y / 400) - 32045
-	return julian_day
-
-func julian_to_gregorianPrueba(julian_day: float):
-
-	var a = julian_day + 32044
-	var b = (4 * a + 3) / 146097.0
-	var c = a - (146097 * b / 4)
-	var d = (4 * c + 3) / 1461
-	var e = c - (1461 * d / 4)
-	var m = (5 * e + 2) / 153
-	var day = e - (153 * m + 2) / 5 + 1
-	var month = m + 3 - 12 * (m / 10)
-	var year = 100 * b + d - 4800 + (m / 10)
-
-	if month > 2:
-		if is_leap_year(year):
-			day -= 1
-		else:
-			day -= 2
-
-	return [day, month, year]
-
 #endregion
 
 
@@ -187,18 +159,4 @@ func juliano_a_gregoriano(dia_juliano: float) -> Dictionary:
 #endregion
 
 #---------------------------------------------------------------------------------------------------
-#---------------------------------------------------------------------------------------------------
 #endregion
-
-
-"""------definir una funciones que pueden cambiar la velocidad de simulacion-------"""
-func setSimulationSpeed(_speed: float) -> void:
-	Engine.time_scale = _speed
-	get_physics_process_delta_time()
-	#print("la escala de tiempo se a seteado")
-
-#restaurar el time_scale original
-func resetSimulationSpeed() -> void:
-	Engine.time_scale = originalTimeScale
-	get_physics_process_delta_time()
-	#print("la escala de tiempo se a reseteado")
