@@ -29,7 +29,6 @@ Motor de Fisicas **Jolt** para calculos mas presisios de las coliciones y movimi
 ## Docente
 
 - **Docente Arnoldo**
-- **Elba Mairena**
 
 ## Cómo Empezar
 
