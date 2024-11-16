@@ -1,4 +1,8 @@
-# Software de Rastreo de Debris Espaciales
+<div align="center">
+  <img src="https://github.com/user-attachments/assets/68a00706-b48e-4f08-9b5a-c922414a1456" alt="Captura de pantalla" width="50%">
+  <h1>Software de Rastreo de Debris Espaciales</h1>
+</div>
+
 
 ## Descripción del Proyecto
 
