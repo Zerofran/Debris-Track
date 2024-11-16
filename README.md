@@ -1,4 +1,8 @@
-# Software de Rastreo de Debris Espaciales
+<div align="center">
+  <img src="https://github.com/user-attachments/assets/68a00706-b48e-4f08-9b5a-c922414a1456" alt="Captura de pantalla" width="50%">
+  <h1>Software de Rastreo de Debris Espaciales</h1>
+</div>
+
 
 ## Descripción del Proyecto
 
@@ -18,7 +22,7 @@ La basura espacial representa una amenaza significativa para las operaciones esp
 
 ## Tecnología Utilizada
 
-El software está desarrollado utilizando **Godot 4.2**, un motor de juegos de código abierto, lo que permite una visualización interactiva y en tiempo real de los debris espaciales.
+El software está desarrollado utilizando **Godot 4.3**, un motor de juegos de código abierto, lo que permite una visualización interactiva y en tiempo real de los debris espaciales.
 Motor de Fisicas **Jolt** para calculos mas presisios de las coliciones y movimiento espacial, ademas de calculos agiles de fisicas interpoladas.
 
 ## Autores
@@ -29,7 +33,6 @@ Motor de Fisicas **Jolt** para calculos mas presisios de las coliciones y movimi
 ## Docente
 
 - **Docente Arnoldo**
-- **Elba Mairena**
 
 ## Cómo Empezar
 
