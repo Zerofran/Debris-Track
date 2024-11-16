@@ -98,7 +98,7 @@ func _on_fast_time_2_toggled(toggled_on: bool) -> void:
 	if toggled_on:
 		Engine.time_scale = 10
 		SpaceEarthSistem.fastTime = true
-		
+		$"../Globo terraqueo".fastTime = true
 		
 
 

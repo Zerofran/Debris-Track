@@ -6,7 +6,9 @@ extends Node
 
 
 @export var fastTime : bool = false
-@onready var futureSecond
+@export var futureSecond : int
+var switch = false
+
 
 func _ready():
 	
@@ -26,10 +28,6 @@ func _process(delta):
 	Admosfera.get_active_material(0).set_shader_parameter("Objeto", sol.global_position)
 	
 #-----controla la rotacion de la tierra-----#
-	if Input.is_action_just_pressed("FastTime"):
-		#futureSecond = UTC_TIME_s + second
-		pass
-	
 	if fastTime:
 		tierra.rotation.y = second_to_rad(futureSecond)
 	else:
@@ -42,4 +40,3 @@ func second_to_rad(Segundos:float) -> float:
 #----convertir grados a radianes----#
 	x = deg_to_rad(x)
 	return x
-	
