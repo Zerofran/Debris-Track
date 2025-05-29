@@ -7,6 +7,7 @@
 ## Descripción del Proyecto
 
 Este proyecto consiste en el desarrollo de un software para el seguimiento y vigilancia de la basura espacial (debris) en la órbita terrestre. El objetivo principal es mitigar los riesgos asociados a la acumulación de desechos espaciales, protegiendo así la infraestructura espacial y garantizando la sostenibilidad de futuras misiones.
+## Proyecto en proceso de refactorizacion
 
 ## Importancia del Proyecto
 
